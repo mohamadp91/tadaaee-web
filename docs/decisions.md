@@ -1,0 +1,169 @@
+# Decisions log
+
+Contract section 1: every non-trivial decision is recorded here (context, choice, reason). Items
+marked **OPEN** need an owner decision; the default is in place and cheap to change.
+
+## Branch 1: `infra/web-foundation`
+
+**D-01 Package name `tadaee-web`. RESOLVED (owner: "yes good").** The backend package is
+`tadaee-api`; the contract's folder name was `tadai-web`.
+
+**D-02 TypeScript 6.0 and ESLint 9, not the newest versions.** `typescript-eslint` and
+`eslint-config-next` require TypeScript below 6.1, and `eslint-plugin-react` (used by Next's
+config) supports ESLint up to 9. The backend uses TypeScript 7; the front end cannot match it until
+those tools catch up. `package.json` pins `typescript ~6.0.3` and `eslint ^9`.
+
+**D-03 Turbopack only; no `webpack()` hook.** Next 16 builds with Turbopack by default, and a custom
+webpack config breaks `next build`. The contract's "configure SVGR for webpack and Turbopack" is
+met for Turbopack only. SVGR runs with `babel: false` because `@svgr/webpack` hard-codes the
+classic JSX runtime (needs `React` in scope); Next's compiler builds the JSX instead.
+
+**D-04 Backend response envelope, not the contract's `ApiError` shape.** The backend (Tadaaee repo)
+answers `{ status, message, code, timestamp, path, data }`, and errors add
+`details: [{ field, code, message }]`. The contract assumed `details: Record<string, string[]>`.
+`ApiError.fieldErrors()` converts one to the other so `ActionResult` keeps the contract's shape.
+Backend messages are localized from `Accept-Language`, which the client always sends (`fa`).
+
+**D-05 Pagination follows the backend's cursors. RESOLVED (owner).** The contract's page numbers
+(`?page=`, `Paged<T>` with `total`) are replaced (amendment A1): list URLs carry `?cursor=` and
+`?limit=`, the response is `items`, `nextCursor`, `hasNextPage` (`cursorPageSchema`), and lists show
+a "next" link plus a link back to the first page; "previous" is the browser's back button. The
+backend defines only the response shape so far; the parameter names `cursor` (opaque string) and
+`limit` are this front end's assumption, to be confirmed in backend branch 2 (`infra/data-platform`
+builds its cursor helpers). Consequences: no "page N of M" and no totals (the admin counts need
+`GET /admin/posts/summary`), and cursor URLs are `noindex` (contract 17.4).
+
+**D-06 `API_BASE_URL` includes `/api/v1`; dev port is 3001.** The backend's CORS default allows
+`http://localhost:3001`. Every request sends `Accept-Language`, `Accept: application/json` and a
+fresh `X-Request-Id` (the backend ignores incoming ids unless configured to trust them; the
+front end logs its own and reads the backend's from the response).
+
+**D-07 Session transport: cookie relay. OPEN: confirm with backend branch 3.** The backend plans
+cookie JWTs with refresh rotation and CSRF (its own milestone plan), so the contract's "forward a
+token as `Authorization`" no longer fits (amendment A3). The front end relays: the login action
+reads the backend's `Set-Cookie` values and sets them on this site (`HttpOnly`, `Secure`,
+`SameSite=Lax`), `server-client` forwards them as `Cookie` and adds `X-CSRF-Token` on unsafe
+methods (the backend's CORS already allows that header), and `proxy.ts` refreshes. Details in
+contract 13.2. `SESSION_COOKIE_NAME` stays a placeholder until the backend fixes its cookie names.
+
+**D-08 Content-Security-Policy: static, for performance. RESOLVED (owner: "best for performance").**
+A CSP is the list of things a page is allowed to load and run; the browser blocks the rest. A
+nonce-based policy is stricter about inline scripts but forces every page to render per request,
+which defeats the cached, statically rendered public pages (performance is first in the tie-break
+order). Chosen: a static policy with `script-src 'self' 'unsafe-inline'` (Next's own bootstrap
+scripts are inline). Everything else is strict: `frame-ancestors 'none'`, `object-src 'none'`,
+`base-uri 'self'`, `form-action 'self'`, `frame-src 'none'` (video is a CDN file, not an embed),
+`connect-src` limited to this site and the upload origin, plus the media CDN. Post HTML is
+sanitized twice (contract 18.3), which is what really stops script injection here. Not tested in a
+real browser (see Known gaps).
+
+**D-09 Env variables.** The contract lists both `SITE_URL` and `NEXT_PUBLIC_SITE_URL` (and the CDN
+pair). Both are kept; the public one is optional and must equal the server one. `API_MODE=mock` and
+the placeholder `REVALIDATE_SECRET` are rejected in production; `SITE_URL` must be https in
+production unless it is a loopback address (so a production build can be previewed locally). Zod's
+`z.httpUrl()` rejects `localhost` (it requires a TLD), so `z.url({ protocol: /^https?$/ })` is used.
+`NODE_ENV` is set by Next, not by `.env`.
+
+**D-10 i18n loading.** All namespaces load on the server (they never reach the browser by
+themselves); `pickClientMessages([...])` chooses what a `NextIntlClientProvider` receives. The
+provider is **not** in the root layout: measured, putting it there cost every page 13 KB of
+JavaScript. It is mounted only in the layout or subtree that holds client components needing
+translations (admin panel, review form). The error boundary reads its static text straight from
+the JSON catalog, like `global-error` does. Keys are type-checked through `AppConfig.Messages`.
+Message variables that are numbers must be written `{count, number}`: a bare `{count}` prints
+Latin digits (found by testing the running app).
+
+**D-11 Revalidation API names.** Next 16 changed them. `updateTag(tag)` (Server Actions only,
+read-your-own-writes) and `revalidateTag(tag, 'max')` (webhooks, stale-while-revalidate) are both
+wrapped in `src/lib/next-compat.ts` as `expireTagsNow` and `revalidateTagsStale`.
+
+**D-12 Mock adapter.** `API_MODE=mock` swaps the transport for fixtures that return the same
+envelope. The mock import sits behind a literal `process.env.NODE_ENV !== 'production'` check, so
+the production bundle does not contain it (verified: zero matches in `.next`), and `env.ts` refuses
+mock mode in production.
+
+**D-13 Two routes beyond the contract.** `GET /api/health` (liveness) and
+`GET /api/health/ready` (reaches the backend; 200 or 503), mirroring the backend's own health
+endpoints. Container platforms need them, and the second is the end-to-end proof that the API
+client works against the real backend.
+
+**D-14 Fonts.** One subset file per face (`next/font/local` cannot give each file a
+`unicode-range`). Markazi Text variable 400 to 700; Scheherazade New 400 and 700. A first, generous
+subset (all Arabic presentation forms, every layout feature) cost 231 KB; the second, lean subset
+costs 157 KB (about 30% less) after proving with HarfBuzz that shaping is identical to the
+original fonts on seven strings at every weight. It drops legacy presentation-form blocks and
+stylistic features and keeps ﷼ ﷲ ﷺ. Exact command and test in `public/fonts/README.md`.
+**Markazi Text has no ZWNJ glyph in its source font** (Scheherazade New does).
+
+**D-15 Contrast.** All token pairs the contract uses meet WCAG AA, with one exception: `ink-meta` on
+`paper-sunken` is 4.45:1. Rule: use `ink-2` on sunken bands. `gold` (2.3) and `rule` (1.3) are
+decoration only; `brick` (3.8) is large text only. Recorded in `styles/globals.css`.
+
+**D-16 Dependencies (contract section 3).**
+
+| Package                                                                                                                  | Why                                                        |
+| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| `next`, `react`, `react-dom`                                                                                             | Framework                                                  |
+| `next-intl`                                                                                                              | Static text and formatting (contract)                      |
+| `zod`                                                                                                                    | Schemas, env validation, API parsing (contract)            |
+| `server-only`                                                                                                            | Fails the build if server code reaches the browser         |
+| `clsx`, `tailwind-merge`                                                                                                 | `cn()` for composing class names (contract)                |
+| `tailwindcss`, `@tailwindcss/postcss`                                                                                    | Styling (contract)                                         |
+| `@svgr/webpack`                                                                                                          | Icons as components (contract); loader works in Turbopack  |
+| `eslint`, `eslint-config-next`, `eslint-plugin-boundaries`, `eslint-plugin-i18next`, `eslint-import-resolver-typescript` | Lint, module boundaries, no literal text, alias resolution |
+| `prettier`, `prettier-plugin-tailwindcss`                                                                                | Formatting, class order                                    |
+
+Deferred to the branch that first uses them: `zustand`, `react-hook-form`, `@hookform/resolvers`,
+`quill`, `sanitize-html`.
+
+**D-17 Contract sections 13 to 25 were missing; the owner asked for them to be written.** They
+are in `docs/contract-addendum.md` (Addendum A, version 1.2, draft for owner review), written from
+the 43-screen canvas, the backend repository and sections 0 to 12. It also lists nine amendments to
+earlier sections (A1 to A9). The two items branch 1 had deferred for lack of those sections are now
+built: the client error beacon (16.4) and the revalidation webhook (22).
+
+**D-18 Addendum A choices that need the owner's eye (all marked OPEN in the addendum).**
+
+| Item                                           | Default chosen                                                          | Why                                                                                            |
+| ---------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Autosave of a **published** post (18.4)        | Off: drafts and unpublished only; published posts need an explicit save | Autosave would change a live page seconds after each keystroke. Deviates from canvas screen 25 |
+| Profile photo (13.7)                           | Initials circle, names only editable                                    | Canvas text says only the names can change                                                     |
+| Review "post" picker (13.4)                    | Search-as-you-type list                                                 | A plain select is unusable with hundreds of posts                                              |
+| Responsive image variants (19.4)               | Original URL until ArvanCloud's resize URL format is known              | One file (`image-url.ts`) changes later                                                        |
+| Hosting target and `output: 'standalone'` (23) | Not enabled                                                             | Target unknown                                                                                 |
+| Session transport (13.2, D-07)                 | Cookie relay with `X-CSRF-Token`                                        | Matches the backend's plan                                                                     |
+| OTP resend countdown (13.2)                    | Backend supplies `retryAfterSeconds`; 120 s display fallback            | Canvas shows a countdown (screen 21)                                                           |
+
+**D-19 Webhook and beacon built in branch 1.** `POST /api/revalidate`: HMAC-SHA256 over
+`<timestamp>.<raw body>`, `X-Timestamp` and `X-Signature: sha256=<hex>`, constant-time compare,
+5 minute window, a tag allowlist (`isCacheTag`), 16 KB cap. `POST /api/telemetry`: same-origin
+(`Sec-Fetch-Site`, else `Origin` against `SITE_URL`), JSON only, 8 KB cap (also enforced for
+chunked bodies), strict schema, 60 events per minute per instance (a coarse cap; no per-visitor
+tracking on purpose). Their logic lives in `src/lib` because the architecture lint forbids
+`app/` from importing schemas; the route files only delegate. Both were exercised with 14
+hostile or valid requests each (see the pull request report).
+
+**D-20 Performance is measured and budgeted.** `npm run measure` counts bytes on the wire for any
+route of a running production build. Home page, branch 1: HTML 3 KB, JavaScript 190 KB, CSS 3 KB,
+fonts 157 KB, critical path 353 KB (it was about 434 KB before the provider and font changes).
+About 160 KB of the JavaScript is React and Next.js itself. Budgets are in contract 21.1. An
+earlier measurement of 121 KB was wrong (a stale server was answering); the number above comes from
+a verified fresh server.
+
+## Known gaps in branch 1 (stated, not hidden)
+
+- **No real browser was available.** Not verified visually or in a browser: layout, font
+  rendering and shaping (including half-spaces in Markazi Text titles), and that the CSP does not
+  block anything at hydration. Responses, headers, assets and HTML were checked with `curl`.
+- **Log messages are not scrubbed.** Redaction works on field names. A secret written inside an
+  error message string (for example `new Error('password=…')`) is logged as is. Keep secrets out of
+  error messages.
+- **Client errors are logged with their message text**, which is the browser's own text and
+  could in principle contain page data; the report carries no query string or user fields.
+- **The webhook has no replay store.** The 5 minute window limits replay but does not prevent it
+  inside the window; tags are idempotent (expiring a tag twice is harmless).
+- **`i18n:check` is a static scan, not a parser.** It understands `getTranslations('ns')` /
+  `useTranslations('ns')` bound to a variable, `vKey('…')`, and direct JSON imports. A variable
+  used for a key must be marked `/* i18n-dynamic */`.
+- **RTL class lint covers JSX `className` and `cn()` calls**, not `@apply` lines inside CSS
+  modules. Use logical properties there too.
