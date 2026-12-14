@@ -1,0 +1,26 @@
+{
+  "shabzi": {
+    "name": "شب‌زی",
+    "secondary": "یادداشت‌ها",
+    "description": "یادداشت‌های کوتاه و شبانهٔ نویسنده"
+  },
+  "ravi": { "name": "راوی", "secondary": "داستان", "description": "داستان کوتاه و بلند" },
+  "daricheh": { "name": "دریچه", "secondary": "جستار", "description": "جستارهای ادبی و شخصی" },
+  "hezartu": {
+    "name": "هزارتو",
+    "secondary": "قصه · اسطوره · افسانه",
+    "description": "روایت‌های کهن و بازنویسی‌شده"
+  },
+  "panjareh": { "name": "پنجره", "secondary": "نقد", "description": "نقد داستان و ادبیات" },
+  "qafaseh": {
+    "name": "قفسه",
+    "secondary": "معرفی کتاب",
+    "description": "کتاب‌هایی که ارزش خواندن دارند"
+  },
+  "shabahang": { "name": "شباهنگ", "secondary": "شعر", "description": "شعرهای نو و کلاسیک" },
+  "karaneh": {
+    "name": "کرانه",
+    "secondary": "آثار خارجی",
+    "description": "آثار نویسندگان و شاعران غیرایرانی"
+  }
+}
