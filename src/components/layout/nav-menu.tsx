@@ -39,7 +39,10 @@ export function NavLink({
   currentClassName,
   className,
   ...props
-}: ComponentPropsWithoutRef<typeof Link> & { href: string; currentClassName?: string }) {
+}: ComponentPropsWithoutRef<typeof Link> & {
+  href: string
+  currentClassName?: string | undefined
+}) {
   const current = isCurrent(usePathname(), href)
   return (
     <Link
