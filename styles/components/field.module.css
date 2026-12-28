@@ -1,7 +1,25 @@
 @reference "../globals.css";
-.input {
-  @apply min-h-11 w-full rounded-xs border-0 border-b-2 border-ink bg-transparent px-1 text-ink placeholder:text-ink-meta;
+
+.field {
+  @apply flex flex-col gap-2;
 }
-.input:focus-visible {
-  outline-offset: 2px;
+
+.label {
+  @apply font-bold text-ink;
+}
+
+.input {
+  @apply min-h-11 w-full rounded-xs border border-ink-2 bg-paper-raised px-4 text-ink;
+}
+
+.input[aria-invalid='true'] {
+  @apply border-brick-text;
+}
+
+.hint {
+  @apply text-sm text-ink-2;
+}
+
+.error {
+  @apply text-sm font-bold text-brick-text;
 }

@@ -150,6 +150,33 @@ About 160 KB of the JavaScript is React and Next.js itself. Budgets are in contr
 earlier measurement of 121 KB was wrong (a stale server was answering); the number above comes from
 a verified fresh server.
 
+**D-21 Sign-in is email and password only.** Supersedes the OTP design (addendum A7, 13.2). The
+backend decided against one-time codes (its decision 0003), so there is no OTP page, no resend
+countdown and no `retryAfterSeconds` request. Canvas screens 21 and 22 no longer apply.
+
+**D-22 The front end relays the backend's session cookies.** Sign-in and refresh responses carry
+`tadaee_access`, `tadaee_refresh` and `tadaee_csrf` (with `__Host-` or `__Secure-` prefixes when
+the backend is secure). They are copied onto this site under the backend's names with attributes
+this site controls: HttpOnly, SameSite=Lax, Secure on https or for prefixed names. The refresh
+cookie uses `Path=/admin`; access and csrf use `Path=/` (`__Host-` requires it). A server-side
+`fetch` sends no Origin, so `server-client` adds `Origin: SITE_URL` and `X-CSRF-Token` (the csrf
+cookie value) on unsafe methods. `SITE_URL` must be in the backend's `CORS_ALLOWED_ORIGINS`.
+`SESSION_COOKIE_NAME` was removed.
+
+**D-23 Refresh happens in `src/proxy.ts`, with single-flight per refresh token.** The access
+cookie lives 15 minutes; when it is gone and the refresh cookie remains, the proxy refreshes and
+passes the new cookies to the same request. Parallel requests with one token share one backend
+call because the backend detects refresh-token reuse. The proxy is an optimistic check only; the
+panel layout asks `/admin/auth/me` again.
+
+**D-24 Users are deactivated, not deleted.** The backend has no user delete, only `active`.
+«حذف» became «غیرفعال‌سازی» / «فعال‌سازی». User fields are `displayName`, `email`, `role`,
+`active` (no first name, last name or phone). The profile edits `displayName` and changes the
+password (minimum 12 characters). The signed-in user is matched by email because `/me` has no id.
+
+**D-25 New feature modules `admin-shell` and `profile`.** The contract's feature list had no home
+for the panel chrome or the profile page.
+
 ## Known gaps in branch 1 (stated, not hidden)
 
 - **No real browser was available.** Not verified visually or in a browser: layout, font

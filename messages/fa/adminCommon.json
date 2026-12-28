@@ -1,0 +1,39 @@
+{
+  "skipToContent": "پرش به متن اصلی",
+  "panelTitle": "پنل مدیریت",
+  "viewSite": "مشاهدهٔ سایت",
+  "signedInAs": "وارد شده با",
+  "signOut": {
+    "button": "خروج",
+    "title": "از حساب خارج می‌شوید؟",
+    "body": "برای ورود دوباره به ایمیل و رمز عبور نیاز دارید.",
+    "confirm": "خروج",
+    "cancel": "انصراف"
+  },
+  "nav": {
+    "label": "بخش‌های پنل",
+    "openMenu": "فهرست",
+    "closeMenu": "بستن فهرست",
+    "posts": "پست‌ها",
+    "reviews": "نظرها",
+    "users": "کاربران",
+    "settings": "تنظیمات",
+    "profile": "پروفایل"
+  },
+  "roles": {
+    "admin": "مدیر",
+    "writer": "نویسنده",
+    "user": "کاربر"
+  },
+  "roleDescriptions": {
+    "admin": "همه‌چیز",
+    "writer": "نوشتن و ویرایش نوشته‌ها",
+    "user": "کاربر عادی"
+  },
+  "toast": {
+    "region": "اعلان‌ها",
+    "dismiss": "بستن اعلان"
+  },
+  "forbiddenBack": "بازگشت به پروفایل",
+  "comingSoon": "این بخش در مرحلهٔ بعدی ساخته می‌شود."
+}

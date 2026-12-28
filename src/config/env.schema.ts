@@ -35,13 +35,6 @@ export const envSchema = z
       z.coerce.number().int().min(500).max(60_000).default(8000),
     ),
     REVALIDATE_SECRET: z.string().min(32),
-    SESSION_COOKIE_NAME: z.preprocess(
-      unsetWhenEmpty,
-      z
-        .string()
-        .regex(/^[A-Za-z0-9_-]{1,64}$/)
-        .default('tadaee_session'),
-    ),
     CDN_ORIGIN: optionalOrigin,
     NEXT_PUBLIC_CDN_ORIGIN: optionalOrigin,
     UPLOAD_ORIGIN: optionalOrigin,
