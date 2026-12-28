@@ -1,0 +1,7 @@
+@reference "../globals.css";
+.wide {
+  @apply mx-auto w-full max-w-[1440px] px-5 md:px-10 xl:px-[100px];
+}
+.reading {
+  @apply mx-auto w-full max-w-[1000px] px-5 md:px-10;
+}

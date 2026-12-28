@@ -1,0 +1,11 @@
+{
+  "count": "{count, number} نوشته",
+  "searchLabel": "جستجو در {name}",
+  "searchSubmit": "جستجو",
+  "sortLabel": "ترتیب نمایش",
+  "sort": { "newest": "تازه‌ترین", "popular": "محبوب‌ترین" },
+  "empty": "هنوز نوشته‌ای در این بخش منتشر نشده است.",
+  "emptySearch": "برای «{query}» نوشته‌ای در این بخش پیدا نشد.",
+  "clearSearch": "نمایش همهٔ نوشته‌ها",
+  "searchResults": "نتایج جستجوی «{query}»"
+}

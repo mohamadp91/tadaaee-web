@@ -1,0 +1,29 @@
+{
+  "audio": {
+    "title": "نسخهٔ صوتی",
+    "play": "پخش",
+    "pause": "توقف",
+    "seek": "جابه‌جایی در فایل صوتی",
+    "speed": "سرعت پخش",
+    "speedValue": "{speed, number}×",
+    "transcript": "متن گفتار",
+    "showTranscript": "نمایش متن",
+    "hideTranscript": "پنهان‌کردن متن",
+    "error": "فایل صوتی پخش نشد."
+  },
+  "video": {
+    "play": "پخش ویدیو",
+    "duration": "{duration} · {size} مگابایت",
+    "error": "ویدیو بارگذاری نشد."
+  },
+  "pdf": {
+    "title": "پیوست · PDF",
+    "meta": "{pages, number} صفحه · {size} مگابایت",
+    "view": "مشاهده",
+    "download": "دانلود"
+  },
+  "image": { "open": "نمایش بزرگ‌تر تصویر", "close": "بستن" },
+  "credit": "عکس: {name}",
+  "label": "رسانه: {kinds}",
+  "kinds": { "image": "تصویر", "audio": "صدا", "video": "ویدیو", "pdf": "PDF" }
+}

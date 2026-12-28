@@ -31,3 +31,7 @@ export class ApiError extends Error {
     return grouped
   }
 }
+
+export function hasFieldError(error: unknown, field: string): boolean {
+  return error instanceof ApiError && error.details.some((detail) => detail.field === field)
+}

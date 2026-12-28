@@ -1,0 +1,38 @@
+@reference "../globals.css";
+.bar {
+  @apply flex min-h-16 items-center gap-6 border-b border-rule md:min-h-[92px];
+}
+.wordmark {
+  @apply font-display text-4xl leading-none font-bold text-ink md:text-5xl;
+}
+.nav {
+  @apply hidden flex-1 items-center gap-7 lg:flex;
+}
+.link {
+  @apply relative inline-flex min-h-11 flex-col items-start justify-center leading-tight text-ink hover:text-teal;
+}
+.linkName {
+  @apply font-bold;
+}
+.linkSecondary {
+  @apply text-sm text-ink-meta;
+}
+.current::before {
+  content: '';
+  @apply absolute start-0 -top-1 size-1.5 rounded-full bg-gold;
+}
+.panel {
+  @apply absolute inset-x-0 top-full z-20 border-y border-rule bg-paper-raised py-8;
+}
+.panelGrid {
+  @apply grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4;
+}
+.panelItem {
+  @apply block border-t-2 border-ink pt-3 hover:text-teal;
+}
+.dialog {
+  @apply m-0 h-dvh max-h-none w-dvw max-w-none overflow-y-auto bg-paper p-0 text-ink;
+}
+.dialog::backdrop {
+  @apply bg-ink/40;
+}

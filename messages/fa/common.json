@@ -1,4 +1,8 @@
 {
   "siteName": "تداعی",
-  "loading": "در حال بارگذاری…"
+  "ratingSummary": "{rating} · {count, number} نظر",
+  "ratingLabel": "امتیاز {rating} از {max, number}",
+  "readingMinutes": "{minutes, number} دقیقه مطالعه",
+  "pagination": { "next": "نوشته‌های بعدی", "first": "از ابتدا", "label": "صفحه‌بندی" },
+  "externalLink": "(در پنجرهٔ تازه باز می‌شود)"
 }

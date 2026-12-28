@@ -1,0 +1,7 @@
+@reference "../globals.css";
+.input {
+  @apply min-h-11 w-full rounded-xs border-0 border-b-2 border-ink bg-transparent px-1 text-ink placeholder:text-ink-meta;
+}
+.input:focus-visible {
+  outline-offset: 2px;
+}

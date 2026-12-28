@@ -235,7 +235,7 @@ export default defineConfig([
         {
           mode: 'jsx-only',
           'jsx-attributes': { include: ['aria-label', 'alt', 'title', 'placeholder'] },
-          words: { exclude: ['[0-9!-/:-@[-`{-~]+', '[A-Z_-]+'] },
+          words: { exclude: ['[0-9!-/:-@[-`{-~]+', '[A-Z_-]+', '[\\s·←→↗↓—–«»،؛؟…]+'] },
         },
       ],
     },
