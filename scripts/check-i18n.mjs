@@ -145,9 +145,25 @@ for (const file of walk(srcDir)) {
   // const t = [await] getTranslations('ns') | getTranslations({ ..., namespace: 'ns' }) | useTranslations('ns')
   const binding =
     /(?:const|let)\s+(\w+)\s*=\s*(?:await\s+)?(?:getTranslations|useTranslations)\(\s*(?:'([^']+)'|\{[^}]*namespace:\s*'([^']+)'[^}]*\})\s*\)/g
-  for (const match of text.matchAll(binding)) {
-    const [, variable, ns1, ns2] = match
-    const namespace = ns1 ?? ns2
+  const translators = [...text.matchAll(binding)].map(([, variable, ns1, ns2]) => [
+    variable,
+    ns1 ?? ns2,
+  ])
+
+  // const [t, common] = await Promise.all([getTranslations('media'), getTranslations('common')])
+  // Keep the variable-to-namespace pairing so calls in batched server components are checked too.
+  const tupleBinding = /(?:const|let)\s*\[([^\]]+)\]\s*=\s*await\s+Promise\.all\(\[([\s\S]*?)\]\)/g
+  for (const [, variables, expressions] of text.matchAll(tupleBinding)) {
+    const names = variables.split(',').map((name) => name.trim())
+    const namespaces = [
+      ...expressions.matchAll(/(?:getTranslations|useTranslations)\(\s*'([^']+)'\s*\)/g),
+    ].map(([, namespace]) => namespace)
+    for (let index = 0; index < Math.min(names.length, namespaces.length); index++) {
+      if (/^\w+$/.test(names[index])) translators.push([names[index], namespaces[index]])
+    }
+  }
+
+  for (const [variable, namespace] of translators) {
     const call = new RegExp(
       `\\b${variable}(?:\\.(?:rich|raw|markup|has))?\\(\\s*(?:'([^']+)'|\`([^\`]*)\`|([^'\`\\s)][^,)]*))`,
       'g',

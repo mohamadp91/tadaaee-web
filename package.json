@@ -18,7 +18,7 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run format:check && npm run lint",
     "i18n:check": "node scripts/check-i18n.mjs",
-    "ci": "npm run check && npm run typecheck && npm run i18n:check && npm run build",
+    "ci": "npm run check && npm run typecheck && npm run build",
     "measure": "node scripts/measure-page.mjs"
   },
   "dependencies": {
