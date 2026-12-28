@@ -1,7 +1,19 @@
 @reference "../globals.css";
-.item { @apply grid gap-x-6 gap-y-3 border-t border-rule py-6 sm:grid-cols-[200px_1fr]; }
-.title { @apply font-display text-3xl leading-tight font-bold sm:text-4xl; }
-.title a { @apply hover:text-teal hover:underline; }
-.excerpt { @apply text-ink-2; }
-.meta { @apply flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-ink-meta; }
-.sep { @apply text-gold; }
+.item {
+  @apply grid gap-x-6 gap-y-3 border-t border-rule py-6 sm:grid-cols-[200px_1fr];
+}
+.title {
+  @apply font-display text-3xl leading-tight font-bold sm:text-4xl;
+}
+.title a {
+  @apply hover:text-teal hover:underline;
+}
+.excerpt {
+  @apply text-ink-2;
+}
+.meta {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-ink-meta;
+}
+.sep {
+  @apply text-gold;
+}

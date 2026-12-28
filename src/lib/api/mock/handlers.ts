@@ -73,16 +73,24 @@ export const handlers: ReadonlyArray<{ method: string; pattern: RegExp; handler:
     method: 'GET',
     pattern: /^\/health\/live$/,
     handler: ({ path }) =>
-      successResponse(path, { status: 'up' }, { code: 'SERVICE_ALIVE', message: 'سرویس فعال است.' }),
+      successResponse(
+        path,
+        { status: 'up' },
+        { code: 'SERVICE_ALIVE', message: 'سرویس فعال است.' },
+      ),
   },
   {
     method: 'GET',
     pattern: /^\/health\/ready$/,
     handler: ({ path }) =>
-      successResponse(path, { status: 'ready' }, {
-        code: 'SERVICE_READY',
-        message: 'سرویس آمادهٔ پذیرش درخواست است.',
-      }),
+      successResponse(
+        path,
+        { status: 'ready' },
+        {
+          code: 'SERVICE_READY',
+          message: 'سرویس آمادهٔ پذیرش درخواست است.',
+        },
+      ),
   },
   {
     method: 'GET',

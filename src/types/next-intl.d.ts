@@ -14,4 +14,26 @@ import type roshna from '@messages/fa/roshna.json'
 import type search from '@messages/fa/search.json'
 import type seo from '@messages/fa/seo.json'
 import type validation from '@messages/fa/validation.json'
-declare module 'next-intl' { interface AppConfig { Locale: 'fa'; Messages: { common:typeof common;errors:typeof errors;validation:typeof validation;postTypes:typeof postTypes;nav:typeof nav;landing:typeof landing;list:typeof list;post:typeof post;reviews:typeof reviews;search:typeof search;about:typeof about;author:typeof author;roshna:typeof roshna;footer:typeof footer;seo:typeof seo;media:typeof media } } }
+declare module 'next-intl' {
+  interface AppConfig {
+    Locale: 'fa'
+    Messages: {
+      common: typeof common
+      errors: typeof errors
+      validation: typeof validation
+      postTypes: typeof postTypes
+      nav: typeof nav
+      landing: typeof landing
+      list: typeof list
+      post: typeof post
+      reviews: typeof reviews
+      search: typeof search
+      about: typeof about
+      author: typeof author
+      roshna: typeof roshna
+      footer: typeof footer
+      seo: typeof seo
+      media: typeof media
+    }
+  }
+}

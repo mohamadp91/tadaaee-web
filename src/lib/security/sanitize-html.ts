@@ -16,8 +16,25 @@ export function sanitizePostHtml(html: string, { cdnOrigin }: SanitizeOptions): 
 
   return sanitizeHtml(html, {
     allowedTags: [
-      'p', 'br', 'h2', 'h3', 'strong', 'blockquote', 'aside', 'ul', 'ol', 'li', 'a',
-      'figure', 'img', 'figcaption', 'hr', 'sup', 'div', 'section', 'span',
+      'p',
+      'br',
+      'h2',
+      'h3',
+      'strong',
+      'blockquote',
+      'aside',
+      'ul',
+      'ol',
+      'li',
+      'a',
+      'figure',
+      'img',
+      'figcaption',
+      'hr',
+      'sup',
+      'div',
+      'section',
+      'span',
     ],
     allowedAttributes: {
       a: ['href', 'rel', 'id'],

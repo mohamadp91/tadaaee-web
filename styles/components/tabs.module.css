@@ -1,5 +1,14 @@
 @reference "../globals.css";
-.tabs { @apply flex flex-wrap items-center gap-x-6 gap-y-1; }
-.tab { @apply inline-flex min-h-11 items-center border-b-2 border-transparent px-1 text-base text-ink-2 hover:text-ink; }
-.current { @apply relative font-bold text-ink; }
-.current::before { content: ''; @apply absolute start-1/2 -top-0.5 size-1.5 -translate-x-1/2 rounded-full bg-gold rtl:translate-x-1/2; }
+.tabs {
+  @apply flex flex-wrap items-center gap-x-6 gap-y-1;
+}
+.tab {
+  @apply inline-flex min-h-11 items-center border-b-2 border-transparent px-1 text-base text-ink-2 hover:text-ink;
+}
+.current {
+  @apply relative font-bold text-ink;
+}
+.current::before {
+  content: '';
+  @apply absolute start-1/2 -top-0.5 size-1.5 -translate-x-1/2 rounded-full bg-gold rtl:translate-x-1/2;
+}

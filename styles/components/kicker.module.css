@@ -1,3 +1,7 @@
 @reference "../globals.css";
-.kicker { @apply text-base font-bold text-teal; }
-.secondary { @apply text-sm font-normal text-ink-meta; }
+.kicker {
+  @apply text-base font-bold text-teal;
+}
+.secondary {
+  @apply text-sm font-normal text-ink-meta;
+}

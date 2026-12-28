@@ -1,1 +1,13 @@
-{"titleTemplate":"{title} — تداعی","defaultDescription":"تداعی؛ نشریهٔ ادبی فارسی. داستان، جستار، نقد، معرفی کتاب و شعر.","typeTitle":"{name} ({secondary})","searchTitle":"جستجو","aboutTitle":"درباره تداعی","authorTitle":"علیرضا خسروانی، نویسنده","roshnaTitle":"تیم روشنا","feedTitle":"تداعی","feedDescription":"تازه‌ترین نوشته‌های تداعی","breadcrumbHome":"تداعی","manifestDescription":"نشریهٔ ادبی فارسی"}
+{
+  "titleTemplate": "{title} — تداعی",
+  "defaultDescription": "تداعی؛ نشریهٔ ادبی فارسی. داستان، جستار، نقد، معرفی کتاب و شعر.",
+  "typeTitle": "{name} ({secondary})",
+  "searchTitle": "جستجو",
+  "aboutTitle": "درباره تداعی",
+  "authorTitle": "علیرضا خسروانی، نویسنده",
+  "roshnaTitle": "تیم روشنا",
+  "feedTitle": "تداعی",
+  "feedDescription": "تازه‌ترین نوشته‌های تداعی",
+  "breadcrumbHome": "تداعی",
+  "manifestDescription": "نشریهٔ ادبی فارسی"
+}

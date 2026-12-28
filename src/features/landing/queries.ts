@@ -22,7 +22,8 @@ export async function loadLanding(): Promise<LandingData> {
     ['popular', popular],
     ['quote', quote],
   ] as const) {
-    if (result.status === 'rejected') logger.warn(`Landing: ${name} unavailable`, { err: result.reason })
+    if (result.status === 'rejected')
+      logger.warn(`Landing: ${name} unavailable`, { err: result.reason })
   }
   return {
     newest: newest.status === 'fulfilled' ? newest.value : [],

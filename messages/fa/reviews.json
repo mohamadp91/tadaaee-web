@@ -1,1 +1,5 @@
-{"count":"نظرها ({count, number})","anonymous":"(بدون نام)","empty":"هنوز نظری ثبت نشده است."}
+{
+  "count": "نظرها ({count, number})",
+  "anonymous": "(بدون نام)",
+  "empty": "هنوز نظری ثبت نشده است."
+}
