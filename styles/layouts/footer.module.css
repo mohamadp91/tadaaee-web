@@ -1,0 +1,5 @@
+@reference "../globals.css";
+.footer { @apply mt-20 bg-teal-deep text-paper; }
+.heading { @apply mb-3 text-sm font-bold text-paper/80; }
+.link { @apply inline-flex min-h-11 items-center text-paper hover:underline; }
+.muted { @apply text-paper/80; }

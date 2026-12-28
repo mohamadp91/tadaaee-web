@@ -1,0 +1,5 @@
+@reference "../globals.css";
+.dots { @apply inline-flex items-center gap-[3px] align-middle; }
+.dot { @apply size-2.5 rounded-full border border-gold; }
+.on { @apply bg-gold; }
+.value { @apply text-sm text-ink-meta; }

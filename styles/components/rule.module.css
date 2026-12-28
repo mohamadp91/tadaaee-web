@@ -1,0 +1,4 @@
+@reference "../globals.css";
+.double { @apply border-t-2 border-ink; }
+.double::after { content: ''; @apply mt-[3px] block border-t border-rule; }
+.hairline { @apply border-t border-rule; }

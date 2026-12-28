@@ -1,0 +1,3 @@
+@reference "../globals.css";
+.rail { @apply fixed inset-y-0 end-0 z-30 hidden w-14 items-center justify-center border-s border-rule bg-paper xl:flex; }
+.label { @apply font-latin text-sm tracking-[0.35em] text-ink-meta; writing-mode: vertical-rl; transform: rotate(180deg); }

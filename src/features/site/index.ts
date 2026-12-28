@@ -1,0 +1,1 @@
+export { getShellData } from './queries'

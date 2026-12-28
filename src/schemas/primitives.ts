@@ -16,3 +16,8 @@ export const emailText = z
   .min(1, vKey('required'))
   .max(254, vKey('maxLength', { max: 254 }))
   .pipe(z.email(vKey('email')))
+
+export const safeUrl = z
+  .string()
+  .max(2048)
+  .refine((value) => /^https?:\/\/|^\/(?!\/)/i.test(value))

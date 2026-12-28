@@ -1,9 +1,5 @@
 import type { ReactNode } from 'react'
-
-export default function PublicLayout({ children }: { children: ReactNode }) {
-  return (
-    <main id="main-content" className="mx-auto w-full max-w-6xl px-6 py-12">
-      {children}
-    </main>
-  )
-}
+import { PublicShell } from '@/components/layout/public-shell'
+import { getShellData } from '@/features/site'
+export const dynamic='force-dynamic'
+export default async function PublicLayout({children}:{children:ReactNode}){return <PublicShell shell={await getShellData()}>{children}</PublicShell>}

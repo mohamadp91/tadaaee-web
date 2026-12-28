@@ -1,0 +1,9 @@
+@reference "../globals.css";
+.poem { @apply bg-sage-wash px-5 py-16 md:px-10 md:py-24; }
+.column { @apply mx-auto max-w-[620px] text-center font-text text-[1.75rem] leading-[2.3] text-ink; }
+.column :global(.poem-free) { @apply mb-12; }
+.column :global(.poem-bayt) { @apply mb-8 grid gap-x-16 sm:grid-cols-2; }
+.column :global(.poem-hemistich):first-child { @apply sm:text-end; }
+.column :global(.poem-hemistich):last-child { @apply sm:text-start; }
+.column :where(p) { @apply mb-8; }
+.end { @apply mx-auto mt-4 block size-2.5 rounded-full bg-gold; }

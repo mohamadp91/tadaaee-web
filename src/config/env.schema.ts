@@ -45,6 +45,13 @@ export const envSchema = z
     CDN_ORIGIN: optionalOrigin,
     NEXT_PUBLIC_CDN_ORIGIN: optionalOrigin,
     UPLOAD_ORIGIN: optionalOrigin,
+    ALLOW_INDEXING: z.preprocess(
+      unsetWhenEmpty,
+      z
+        .enum(['true', 'false'])
+        .default('false')
+        .transform((value) => value === 'true'),
+    ),
     LOG_LEVEL: z.preprocess(unsetWhenEmpty, z.enum(LOG_LEVELS).default('info')),
   })
   .superRefine((value, ctx) => {
