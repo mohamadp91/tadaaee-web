@@ -1,4 +1,8 @@
 import type about from '@messages/fa/about.json'
+import type adminCommon from '@messages/fa/adminCommon.json'
+import type adminLogin from '@messages/fa/adminLogin.json'
+import type adminProfile from '@messages/fa/adminProfile.json'
+import type adminUsers from '@messages/fa/adminUsers.json'
 import type author from '@messages/fa/author.json'
 import type common from '@messages/fa/common.json'
 import type errors from '@messages/fa/errors.json'
@@ -34,6 +38,10 @@ declare module 'next-intl' {
       footer: typeof footer
       seo: typeof seo
       media: typeof media
+      adminCommon: typeof adminCommon
+      adminLogin: typeof adminLogin
+      adminUsers: typeof adminUsers
+      adminProfile: typeof adminProfile
     }
   }
 }

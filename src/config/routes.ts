@@ -20,7 +20,6 @@ export const routes = {
   roshna: () => '/roshna',
   admin: {
     login: () => '/admin/login',
-    otp: () => '/admin/login/otp',
     posts: () => '/admin/posts',
     newPost: () => '/admin/posts/new',
     editPost: (id: string) => `/admin/posts/${encodeURIComponent(id)}/edit`,

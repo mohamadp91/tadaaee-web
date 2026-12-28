@@ -1,0 +1,52 @@
+{
+  "title": "کاربران",
+  "lead": "حساب‌های مدیر و نویسنده را اینجا بسازید و مدیریت کنید.",
+  "guestNote": "مهمان حساب ندارد و فقط می‌تواند بخواند و نظر بدهد.",
+  "caption": "فهرست کاربران",
+  "columns": {
+    "user": "کاربر",
+    "role": "نقش",
+    "status": "وضعیت",
+    "actions": "کنش‌ها"
+  },
+  "status": {
+    "active": "فعال",
+    "inactive": "غیرفعال"
+  },
+  "you": "شما",
+  "empty": "هنوز کاربری ثبت نشده است.",
+  "actions": {
+    "create": "کاربر تازه",
+    "edit": "ویرایش",
+    "resetPassword": "رمز تازه",
+    "deactivate": "غیرفعال‌سازی",
+    "activate": "فعال‌سازی"
+  },
+  "fields": {
+    "displayName": "نام نمایشی",
+    "email": "ایمیل",
+    "role": "نقش",
+    "password": "رمز عبور",
+    "passwordHint": "دست‌کم {min, number} نویسه."
+  },
+  "dialog": {
+    "createTitle": "کاربر تازه",
+    "editTitle": "ویرایش کاربر",
+    "passwordTitle": "تعیین رمز تازه",
+    "save": "ذخیره",
+    "cancel": "انصراف"
+  },
+  "toggle": {
+    "deactivateTitle": "این کاربر غیرفعال شود؟",
+    "deactivateBody": "کاربر غیرفعال دیگر نمی‌تواند وارد شود.",
+    "activateTitle": "این کاربر دوباره فعال شود؟",
+    "activateBody": "کاربر می‌تواند دوباره وارد شود."
+  },
+  "toasts": {
+    "created": "کاربر ساخته شد.",
+    "updated": "تغییرات ذخیره شد.",
+    "passwordReset": "رمز تازه ثبت شد.",
+    "deactivated": "کاربر غیرفعال شد.",
+    "activated": "کاربر فعال شد."
+  }
+}

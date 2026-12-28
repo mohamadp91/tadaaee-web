@@ -146,6 +146,19 @@ export default defineConfig([
               },
             },
             {
+              // Admin sign-out uses the auth feature's public action export.
+              from: { element: { type: 'feature', captured: { name: 'admin-shell' } } },
+              allow: {
+                to: {
+                  element: {
+                    type: 'feature',
+                    captured: { name: 'auth' },
+                    fileInternalPath: 'index.ts',
+                  },
+                },
+              },
+            },
+            {
               from: { element: { type: 'feature' } },
               allow: {
                 to: {

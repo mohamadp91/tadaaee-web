@@ -64,17 +64,16 @@ Read only by `src/config/env.ts` (server) and `src/config/public-env.ts` (the tw
 and validated at startup; a missing or invalid value stops the server with a clear message that
 names the variable and never prints its value.
 
-| Variable                               | Required | Default          | Notes                                                                     |
-| -------------------------------------- | -------- | ---------------- | ------------------------------------------------------------------------- |
-| `SITE_URL`, `NEXT_PUBLIC_SITE_URL`     | yes, no  |                  | Origin of this site. The public one must equal the other.                 |
-| `API_BASE_URL`                         | yes      |                  | Backend URL including `/api/v1`. Never reaches the browser.               |
-| `API_MODE`                             | no       | `live`           | `live` or `mock`. `mock` is refused in production.                        |
-| `API_REQUEST_TIMEOUT_MS`               | no       | `8000`           | 500 to 60000                                                              |
-| `REVALIDATE_SECRET`                    | yes      |                  | At least 32 characters. The example placeholder is refused in production. |
-| `SESSION_COOKIE_NAME`                  | no       | `tadaee_session` | Placeholder until the backend's session design (branch 3)                 |
-| `CDN_ORIGIN`, `NEXT_PUBLIC_CDN_ORIGIN` | no       |                  | Media CDN; used by the Content-Security-Policy                            |
-| `UPLOAD_ORIGIN`                        | no       |                  | Direct-upload storage; used by the Content-Security-Policy                |
-| `LOG_LEVEL`                            | no       | `info`           | `fatal`, `error`, `warn`, `info`, `debug`, `trace`, `silent`              |
+| Variable                               | Required | Default | Notes                                                                     |
+| -------------------------------------- | -------- | ------- | ------------------------------------------------------------------------- |
+| `SITE_URL`, `NEXT_PUBLIC_SITE_URL`     | yes, no  |         | Origin of this site. The public one must equal the other.                 |
+| `API_BASE_URL`                         | yes      |         | Backend URL including `/api/v1`. Never reaches the browser.               |
+| `API_MODE`                             | no       | `live`  | `live` or `mock`. `mock` is refused in production.                        |
+| `API_REQUEST_TIMEOUT_MS`               | no       | `8000`  | 500 to 60000                                                              |
+| `REVALIDATE_SECRET`                    | yes      |         | At least 32 characters. The example placeholder is refused in production. |
+| `CDN_ORIGIN`, `NEXT_PUBLIC_CDN_ORIGIN` | no       |         | Media CDN; used by the Content-Security-Policy                            |
+| `UPLOAD_ORIGIN`                        | no       |         | Direct-upload storage; used by the Content-Security-Policy                |
+| `LOG_LEVEL`                            | no       | `info`  | `fatal`, `error`, `warn`, `info`, `debug`, `trace`, `silent`              |
 
 ## Layout
 

@@ -6,6 +6,7 @@ import { env } from '@/config/env'
 import { siteConfig } from '@/config/site'
 import { ApiError } from '@/lib/errors/api-error'
 import { AppError, type AppErrorKind } from '@/lib/errors/app-error'
+import { buildSessionHeaders } from '@/lib/auth/session-headers'
 import { createCorrelationId, logger } from '@/lib/logger/server-logger'
 import { rethrowFrameworkErrors } from '@/lib/next-compat'
 import { apiErrorBodySchema, apiSuccessSchema } from '@/schemas/api.schema'
@@ -36,6 +37,10 @@ export interface ApiRequestOptions<S extends z.ZodType> {
   readonly requestId?: string
   readonly signal?: AbortSignal
   readonly headers?: Readonly<Record<string, string>>
+  /** Admin calls: forward the person's session cookies, Origin and X-CSRF-Token. */
+  readonly withSession?: boolean
+  /** Runs after a successful response, before parsing. Used to relay Set-Cookie. */
+  readonly onResponse?: (response: Response) => void | Promise<void>
 }
 
 type Method = 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
@@ -91,10 +96,12 @@ async function send(
   options: ApiRequestOptions<z.ZodType>,
   requestId: string,
 ): Promise<Response> {
+  const sessionHeaders = options.withSession === true ? await buildSessionHeaders(method) : {}
   const headers = new Headers({
     Accept: 'application/json',
     'Accept-Language': siteConfig.defaultLocale,
     'X-Request-Id': requestId,
+    ...sessionHeaders,
     ...options.headers,
   })
 
@@ -194,6 +201,7 @@ async function execute<S extends z.ZodType>(
     try {
       const response = await send(method, url, options, requestId)
       if (!response.ok) throw await toApiFailure(response, requestId)
+      await options.onResponse?.(response)
       const data = await parseSuccess(response, options.schema)
       logger.debug('API request ok', {
         requestId,

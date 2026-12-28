@@ -36,18 +36,25 @@ A response that is not an envelope (a proxy or gateway) becomes an app error cho
 
 ## Endpoints
 
-| Endpoint                                                                             | Backend status               | Front-end branch that uses it |
-| ------------------------------------------------------------------------------------ | ---------------------------- | ----------------------------- |
-| `GET /health/live`, `/health/ready`                                                  | Available (backend branch 1) | 1 (`/api/health/ready`)       |
-| `GET /settings/public`                                                               | Not built                    | 2                             |
-| `GET /posts`, `/posts/:type/:slug`, `/posts/popular`, `/posts/newest`, `GET /search` | Not built                    | 2                             |
-| `POST /auth/*`, `GET /auth/me`                                                       | Not built                    | 3                             |
-| `/admin/users`, `PATCH /admin/profile`                                               | Not built                    | 3                             |
-| `/admin/posts*`, `/admin/media/*`, `/admin/settings`                                 | Not built                    | 4                             |
-| `POST /reviews`, `/admin/reviews*`, `POST /roshna/like`                              | Not built                    | 5                             |
+| Endpoint                                                                             | Backend status               | Front-end branch that uses it                                   |
+| ------------------------------------------------------------------------------------ | ---------------------------- | --------------------------------------------------------------- |
+| `GET /health/live`, `/health/ready`                                                  | Available (backend branch 1) | 1 (`/api/health/ready`)                                         |
+| `GET /settings/public`                                                               | Not built                    | 2                                                               |
+| `GET /posts`, `/posts/:type/:slug`, `/posts/popular`, `/posts/newest`, `GET /search` | Not built                    | 2                                                               |
+| `POST /admin/auth/sign-in`                                                           | Available (backend branch 3) | `{email, password}` → `{user, csrfToken}` + cookies             |
+| `POST /admin/auth/refresh`                                                           | Available (backend branch 3) | Origin + refresh cookie → `{user, csrfToken}` + cookies         |
+| `POST /admin/auth/logout`                                                            | Available (backend branch 3) | 204; needs CSRF                                                 |
+| `GET /admin/auth/me`                                                                 | Available (backend branch 3) | `{user: {email, displayName, role}}`                            |
+| `GET/POST/PATCH /admin/users`, `/admin/users/:id`                                    | Available (backend branch 3) | `{items}` / `{user}`                                            |
+| `PUT /admin/users/:id/password`                                                      | Available (backend branch 3) | 204                                                             |
+| `PATCH/PUT /admin/profile`                                                           | Available (backend branch 3) | `{displayName}` → `{user}`; `{currentPassword, password}` → 204 |
+| `/admin/posts*`, `/admin/media/*`, `/admin/settings`                                 | Not built                    | 4                                                               |
+| `POST /reviews`, `/admin/reviews*`, `POST /roshna/like`                              | Not built                    | 5                                                               |
 
 Until an endpoint exists, the front end runs on the mock adapter (`API_MODE=mock`, development
 only). Each branch adds its fixtures in `src/lib/api/mock/transport.ts` using the same envelope.
+For live admin requests, the backend's `CORS_ALLOWED_ORIGINS` must contain exactly `SITE_URL`
+(for example `http://localhost:3001`); the backend rejects requests from any other origin.
 
 ## Pagination
 

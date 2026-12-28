@@ -1,0 +1,22 @@
+@reference "../globals.css";
+
+.dialog {
+  @apply m-auto overflow-y-auto rounded-xs border border-rule bg-paper-raised p-0 text-ink;
+  width: min(32rem, calc(100% - 2rem));
+  max-height: 90dvh;
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--color-ink) 55%, transparent);
+}
+
+.sheet {
+  @apply h-dvh rounded-none border-0;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+.body {
+  @apply flex flex-col gap-5 p-6;
+}
