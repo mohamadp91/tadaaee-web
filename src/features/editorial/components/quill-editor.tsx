@@ -60,7 +60,12 @@ function readFormats(quill: Quill): ActiveFormats {
   }
 }
 
-export function QuillEditor({ getInitialDelta, onChange, onRequestImage, apiRef }: QuillEditorProps) {
+export function QuillEditor({
+  getInitialDelta,
+  onChange,
+  onRequestImage,
+  apiRef,
+}: QuillEditorProps) {
   const t = useTranslations('adminEditor')
   const hostRef = useRef<HTMLDivElement>(null)
   const quillRef = useRef<Quill | null>(null)

@@ -137,7 +137,9 @@ function MediaLibrary({
         <Button disabled={uploading} onClick={() => fileInput.current?.click()}>
           {uploading ? t('media.uploading') : t('media.upload')}
         </Button>
-        <p className="text-sm text-ink-2">{t('media.limits', { max: MEDIA_MAX_BYTES / MEGABYTE })}</p>
+        <p className="text-sm text-ink-2">
+          {t('media.limits', { max: MEDIA_MAX_BYTES / MEGABYTE })}
+        </p>
       </div>
 
       <div role="alert">
@@ -172,11 +174,7 @@ function MediaLibrary({
 
       {hasMore ? (
         <div>
-          <Button
-            variant="secondary"
-            disabled={loading}
-            onClick={() => load(cursor ?? undefined)}
-          >
+          <Button variant="secondary" disabled={loading} onClick={() => load(cursor ?? undefined)}>
             {t('media.more')}
           </Button>
         </div>

@@ -2,11 +2,7 @@ import 'server-only'
 
 import { z } from 'zod'
 
-import {
-  adminPostListSchema,
-  adminPostSchema,
-  savedPostSchema,
-} from '@/schemas/editorial.schema'
+import { adminPostListSchema, adminPostSchema, savedPostSchema } from '@/schemas/editorial.schema'
 import type { CreatePostInput, UpdatePostInput } from '@/types/editorial'
 
 import { apiDelete, apiGet, apiPatch, apiPost } from '../server-client'

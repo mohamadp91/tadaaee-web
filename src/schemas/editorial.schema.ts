@@ -12,7 +12,10 @@ export const bodyKindSchema = z.enum(['story', 'poem'])
 /* Body: mirrors the backend (src/api/editorial/domain/body.ts). */
 const spanSchema = z.object({
   text: z.string().min(1).max(5000),
-  marks: z.array(z.enum(['bold', 'italic'])).max(2).optional(),
+  marks: z
+    .array(z.enum(['bold', 'italic']))
+    .max(2)
+    .optional(),
   href: z.string().max(2048).optional(),
 })
 const spansSchema = z.array(spanSchema).min(1).max(500)
@@ -120,7 +123,10 @@ export const slugText = z
   .max(160, vKey('maxLength', { max: 160 }))
   .regex(SLUG_PATTERN, vKey('slugFormat'))
 
-const summaryText = z.string().trim().max(500, vKey('maxLength', { max: 500 }))
+const summaryText = z
+  .string()
+  .trim()
+  .max(500, vKey('maxLength', { max: 500 }))
 
 /** The browser form. The body lives outside it (Quill or the poem textarea). */
 export const postFormSchema = z.object({

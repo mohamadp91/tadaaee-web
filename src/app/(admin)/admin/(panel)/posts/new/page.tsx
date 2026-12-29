@@ -8,4 +8,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('newTitle') }
 }
 
-export default function NewPostPage() { return <PostEditorPanel /> }
+export default function NewPostPage() {
+  return <PostEditorPanel />
+}

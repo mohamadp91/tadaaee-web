@@ -22,10 +22,22 @@ export async function PostEditorPanel({ id }: { readonly id?: string | undefined
   return (
     <section className="flex flex-col gap-8">
       <header className="flex flex-col gap-3">
-        <Link href={routes.admin.posts()} className="inline-flex min-h-11 items-center self-start font-bold text-teal underline underline-offset-4">{t('back')}</Link>
+        <Link
+          href={routes.admin.posts()}
+          className="inline-flex min-h-11 items-center self-start font-bold text-teal underline underline-offset-4"
+        >
+          {t('back')}
+        </Link>
         <h1 className="text-4xl">{post === undefined ? t('newTitle') : t('editTitle')}</h1>
       </header>
-      {post === undefined ? null : <PostActions id={post.id} status={post.status} canPublish={can(user.role, 'content.publish.own')} canDelete={can(user.role, 'content.delete')} />}
+      {post === undefined ? null : (
+        <PostActions
+          id={post.id}
+          status={post.status}
+          canPublish={can(user.role, 'content.publish.own')}
+          canDelete={can(user.role, 'content.delete')}
+        />
+      )}
       <PostEditor post={post} authors={authors} />
     </section>
   )

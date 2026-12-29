@@ -45,7 +45,11 @@ export async function POST(request: Request) {
   } catch (error) {
     rethrowFrameworkErrors(error)
     if (error instanceof ApiError) {
-      return fail(error.status >= 400 && error.status < 600 ? error.status : 502, error.code, error.message)
+      return fail(
+        error.status >= 400 && error.status < 600 ? error.status : 502,
+        error.code,
+        error.message,
+      )
     }
     logger.warn('Image upload failed', { err: error })
     return fail(502, 'failed')
