@@ -5,14 +5,18 @@ import { useState, useTransition } from 'react'
 
 import { ConfirmDialog } from '@/components/feedback/confirm-dialog'
 import { Button } from '@/components/ui/button'
-import { logoutAction } from '@/features/auth'
 
-import { useAdminStore } from './admin-store-provider'
+import { logoutAction } from '../actions'
 
-/** The signed-in person and the sign-out control with its confirmation (contract 13.2). */
-export function AdminAccount() {
+/** The signed-in person and the sign-out control with its confirmation. */
+export function AccountMenu({
+  displayName,
+  email,
+}: {
+  readonly displayName: string
+  readonly email: string
+}) {
   const t = useTranslations('adminCommon')
-  const profile = useAdminStore((state) => state.profile)
   const [confirming, setConfirming] = useState(false)
   const [pending, startTransition] = useTransition()
 
@@ -26,9 +30,9 @@ export function AdminAccount() {
     <div className="flex items-center gap-4">
       <p className="text-sm text-ink-2">
         <span className="sr-only">{t('signedInAs')} </span>
-        <span className="block font-bold text-ink">{profile.displayName}</span>
+        <span className="block font-bold text-ink">{displayName}</span>
         <span dir="ltr" className="block">
-          {profile.email}
+          {email}
         </span>
       </p>
       <Button variant="secondary" onClick={() => setConfirming(true)}>

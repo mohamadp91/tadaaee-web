@@ -23,3 +23,11 @@
 .error {
   @apply text-sm font-bold text-brick-text;
 }
+
+.textarea {
+  @apply min-h-32 w-full rounded-xs border border-ink-2 bg-paper-raised p-4 leading-loose text-ink;
+}
+
+.textarea[aria-invalid='true'] {
+  @apply border-brick-text;
+}

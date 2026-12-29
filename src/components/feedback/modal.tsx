@@ -10,7 +10,7 @@ interface ModalProps {
   readonly onClose: () => void
   readonly labelledBy: string
   readonly id?: string
-  readonly variant?: 'card' | 'sheet'
+  readonly variant?: 'card' | 'wide' | 'sheet'
   readonly children: ReactNode
 }
 
@@ -36,9 +36,13 @@ export function Modal({ open, onClose, labelledBy, id, variant = 'card', childre
       onClose={onClose}
       onClick={(event) => {
         // A click on the backdrop lands on the dialog element itself, not on its body.
-        if (variant === 'card' && event.target === event.currentTarget) onClose()
+        if (variant !== 'sheet' && event.target === event.currentTarget) onClose()
       }}
-      className={cn(styles.dialog, variant === 'sheet' && styles.sheet)}
+      className={cn(
+        styles.dialog,
+        variant === 'wide' && styles.wide,
+        variant === 'sheet' && styles.sheet,
+      )}
     >
       {open ? <div className={styles.body}>{children}</div> : null}
     </dialog>

@@ -8,6 +8,8 @@ export const NAMESPACES = [
   'adminLogin',
   'adminUsers',
   'adminProfile',
+  'adminPosts',
+  'adminEditor',
   'nav',
   'landing',
   'list',

@@ -4,6 +4,7 @@ import { ForbiddenView } from '@/components/feedback/forbidden-view'
 import { can } from '@/config/permissions'
 import { routes } from '@/config/routes'
 import { AdminShell } from '@/features/admin-shell'
+import { AccountMenu } from '@/features/auth'
 import { getSession } from '@/lib/auth/session'
 import { redirectTo } from '@/lib/next-compat'
 
@@ -16,7 +17,10 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   if (user === null) redirectTo(routes.admin.login())
 
   return (
-    <AdminShell user={user}>
+    <AdminShell
+      user={user}
+      account={<AccountMenu displayName={user.displayName} email={user.email} />}
+    >
       {can(user.role, 'admin.panel') ? children : <ForbiddenView />}
     </AdminShell>
   )

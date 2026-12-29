@@ -1,6 +1,6 @@
 import 'server-only'
 
-import type { z } from 'zod'
+import { z } from 'zod'
 
 import { env } from '@/config/env'
 import { siteConfig } from '@/config/site'
@@ -41,6 +41,9 @@ export interface ApiRequestOptions<S extends z.ZodType> {
   readonly withSession?: boolean
   /** Runs after a successful response, before parsing. Used to relay Set-Cookie. */
   readonly onResponse?: (response: Response) => void | Promise<void>
+  /** Raw request body (image upload). Sent with `contentType` instead of JSON. */
+  readonly rawBody?: ArrayBuffer
+  readonly contentType?: string
 }
 
 type Method = 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
@@ -114,7 +117,10 @@ async function send(
     ]),
     ...cacheInit(method, options.cache),
   }
-  if (options.body !== undefined) {
+  if (options.rawBody !== undefined && options.contentType !== undefined) {
+    headers.set('Content-Type', options.contentType)
+    init.body = options.rawBody
+  } else if (options.body !== undefined) {
     headers.set('Content-Type', 'application/json')
     init.body = JSON.stringify(options.body)
   }
@@ -241,3 +247,19 @@ export const apiPut = <S extends z.ZodType>(path: string, options: ApiRequestOpt
   execute('PUT', path, options)
 export const apiDelete = <S extends z.ZodType>(path: string, options: ApiRequestOptions<S>) =>
   execute('DELETE', path, options)
+
+/** A GET whose answer is a file, not an envelope. Failures are still ApiError / AppError. */
+export async function apiRaw(
+  path: string,
+  options: Pick<ApiRequestOptions<z.ZodType>, 'withSession' | 'requestId' | 'signal'> = {},
+): Promise<Response> {
+  const requestId = options.requestId ?? createCorrelationId()
+  const response = await send(
+    'GET',
+    buildUrl(path, undefined),
+    { schema: z.unknown(), headers: { Accept: 'image/*' }, ...options },
+    requestId,
+  )
+  if (!response.ok) throw await toApiFailure(response, requestId)
+  return response
+}
