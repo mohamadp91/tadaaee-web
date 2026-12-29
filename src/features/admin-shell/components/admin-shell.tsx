@@ -7,16 +7,17 @@ import { adminNavFor } from '@/config/permissions'
 import { routes } from '@/config/routes'
 import type { SessionUser } from '@/types/auth'
 
-import { AdminAccount } from './admin-account'
 import { AdminNav } from './admin-nav'
 import { AdminStoreProvider } from './admin-store-provider'
 
 /** Header (wordmark, nav, account) and the main landmark for every panel page. */
 export async function AdminShell({
   user,
+  account,
   children,
 }: {
   readonly user: SessionUser
+  readonly account: ReactNode
   readonly children: ReactNode
 }) {
   const tCommon = await getTranslations('common')
@@ -36,7 +37,7 @@ export async function AdminShell({
               {t('viewSite')}
               <ArrowForward aria-hidden="true" className="size-6 rtl:-scale-x-100" />
             </Link>
-            <AdminAccount />
+            {account}
           </div>
         </div>
       </header>

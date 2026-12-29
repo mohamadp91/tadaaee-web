@@ -1,6 +1,8 @@
 import type about from '@messages/fa/about.json'
 import type adminCommon from '@messages/fa/adminCommon.json'
 import type adminLogin from '@messages/fa/adminLogin.json'
+import type adminEditor from '@messages/fa/adminEditor.json'
+import type adminPosts from '@messages/fa/adminPosts.json'
 import type adminProfile from '@messages/fa/adminProfile.json'
 import type adminUsers from '@messages/fa/adminUsers.json'
 import type author from '@messages/fa/author.json'
@@ -42,6 +44,8 @@ declare module 'next-intl' {
       adminLogin: typeof adminLogin
       adminUsers: typeof adminUsers
       adminProfile: typeof adminProfile
+      adminPosts: typeof adminPosts
+      adminEditor: typeof adminEditor
     }
   }
 }

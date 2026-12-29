@@ -194,3 +194,33 @@ for the panel chrome or the profile page.
   used for a key must be marked `/* i18n-dynamic */`.
 - **RTL class lint covers JSX `className` and `cn()` calls**, not `@apply` lines inside CSS
   modules. Use logical properties there too.
+
+**D-26 One `editorial` feature.** The lint rules allow a feature to import only itself, so the post
+list, editor and media library live in `features/editorial` instead of the contract's `posts`,
+`editor`, `media`. Branch 3's `admin-shell → auth` import was a violation and is fixed: the panel
+layout in `app/` passes the account menu to the shell as a slot.
+
+**D-27 Body model: Quill is an input device, not storage.** The backend stores a custom block body
+(story) or stanzas (poem), not Delta or HTML. Quill's formats are restricted to what the backend
+holds (bold, italic, https links, headings 2 and 3, quotes, images) and converted in
+`lib/editorial/body-delta.ts`. Poems use a textarea. Layout follows `body.type`. Image captions
+are not editable and are dropped when a post is saved from this editor.
+
+**D-28 Media is images only, through this site's origin.** The backend accepts JPEG, PNG and WebP up
+to 5 MB by raw upload, no presign, no audio, video or PDF. The browser posts the file to
+`/api/admin/media` (same-origin, session checked), which relays it with Origin and CSRF headers.
+Images are served through `/api/media/[id]` and `/api/admin/media/[id]/file`, so the backend
+address stays server-only and the CSP is unchanged. Amends contract 19 and 5.
+
+**D-29 Optimistic concurrency.** Every save sends the loaded `version`. A conflict shows the backend
+message and a reload button; the form never silently overwrites.
+
+**D-30 Admin lists use cursors** («بعدی» and «از ابتدا»), not page numbers.
+
+**D-31 Deferred.** Category and tag editing (`PUT /admin/content/:id/terms`; the read endpoint does
+not return a post's current terms), author CRUD pages, and the mock backend for editorial
+endpoints. Use `API_MODE=live` for branch 4.
+
+**D-32 Post type rules.** A story-body post can take any type except `shabahang`; a poem can only be
+`shabahang`. The backend enforces it (`POST_TYPE_BODY_MISMATCH`, `CONTENT_TYPE_FIXED`), the editor
+hides the choices that would fail.

@@ -1,5 +1,5 @@
 /**
- * The eight post types ("main pages"). The key is also the URL slug. Names and descriptions live
+ * The post types ("main pages"). The key is also the URL slug. Names and descriptions live
  * in messages/fa/postTypes.json under the same key.
  */
 export const POST_TYPES = [
@@ -11,6 +11,7 @@ export const POST_TYPES = [
   'qafaseh',
   'shabahang',
   'karaneh',
+  'others',
 ] as const
 
 export type PostType = (typeof POST_TYPES)[number]
@@ -30,6 +31,7 @@ export const POST_TYPE_CONFIG: Readonly<Record<PostType, PostTypeConfig>> = {
   qafaseh: { layout: 'article' },
   shabahang: { layout: 'poem' },
   karaneh: { layout: 'article' },
+  others: { layout: 'article' },
 }
 
 export function isPostType(value: string): value is PostType {

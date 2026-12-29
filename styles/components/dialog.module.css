@@ -10,6 +10,10 @@
   background: color-mix(in srgb, var(--color-ink) 55%, transparent);
 }
 
+.wide {
+  width: min(56rem, calc(100% - 2rem));
+}
+
 .sheet {
   @apply h-dvh rounded-none border-0;
   width: 100%;

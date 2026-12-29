@@ -1,0 +1,37 @@
+@reference "../globals.css";
+
+.toolbar {
+  @apply flex flex-wrap items-center gap-2 border border-b-0 border-ink-2 bg-paper-sunken p-2;
+}
+
+.surface {
+  @apply border border-ink-2 bg-paper-raised;
+}
+
+.surface :global(.ql-editor) {
+  @apply min-h-80 px-4 py-3 text-lg;
+  direction: rtl;
+  text-align: start;
+}
+
+.surface :global(.ql-editor h2) {
+  @apply my-4 font-display text-3xl font-bold;
+}
+
+.surface :global(.ql-editor h3) {
+  @apply my-4 font-display text-2xl font-bold;
+}
+
+.surface :global(.ql-editor blockquote) {
+  @apply my-4 border-s-4 border-gold ps-4 text-ink-2;
+  border-left: 0;
+  padding-left: 0;
+}
+
+.surface :global(.ql-editor a) {
+  @apply text-teal underline;
+}
+
+.surface :global(.ql-editor img) {
+  @apply max-w-full;
+}

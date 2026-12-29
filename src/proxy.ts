@@ -17,11 +17,18 @@ import {
  * layout and every action ask the backend again. Next 16 calls this file proxy.ts; the exports
  * below are the names Next requires.
  */
-export const config = { matcher: ['/admin/:path*'] }
+export const config = { matcher: ['/admin/:path*', '/api/admin/:path*'] }
 
 const noStore = (response: NextResponse): NextResponse => {
   response.headers.set('Cache-Control', 'no-store')
   return response
+}
+
+function deny(request: NextRequest, https: boolean): NextResponse {
+  if (!request.nextUrl.pathname.startsWith('/api/')) return toLogin(request, https)
+  const response = new NextResponse(null, { status: 401 })
+  expireSession(response, request, https)
+  return noStore(response)
 }
 
 function expireSession(response: NextResponse, request: NextRequest, https: boolean): void {
@@ -55,7 +62,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 
   if (access !== undefined) return noStore(NextResponse.next())
   if (refresh === undefined) {
-    return isLogin ? noStore(NextResponse.next()) : toLogin(request, https)
+    return isLogin ? noStore(NextResponse.next()) : deny(request, https)
   }
 
   // The access cookie expired (15 minutes) but the refresh cookie lives: renew the session.
@@ -67,7 +74,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   })
 
   if (!result.ok) {
-    if (!isLogin) return toLogin(request, https)
+    if (!isLogin) return deny(request, https)
     const response = NextResponse.next()
     expireSession(response, request, https)
     return noStore(response)
