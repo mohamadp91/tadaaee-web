@@ -1,20 +1,20 @@
 import 'server-only'
 
-import { z } from 'zod'
-
 import type { PostType } from '@/config/post-types'
 import { siteConfig } from '@/config/site'
+import { toPostDetail, toPostListItem } from '@/lib/public/adapt'
 import {
-  postCountsSchema,
-  postDetailSchema,
-  postListItemSchema,
-  quoteSchema,
-  searchResultSchema,
-} from '@/schemas/post.schema'
-import { cursorPageSchema } from '@/schemas/api.schema'
+  rawCountsSchema,
+  rawDetailSchema,
+  rawPageSchema,
+  rawPopularSchema,
+} from '@/schemas/public-content.schema'
+import type { PostCounts } from '@/types/shell'
 
 import { cacheTags } from '../cache-tags'
 import { apiGet, type CachePolicy } from '../server-client'
+
+import { fetchPublicRating } from './community'
 
 const FALLBACK_REVALIDATE_SECONDS = 3600
 const cached = (...tags: string[]): CachePolicy => ({
@@ -22,84 +22,94 @@ const cached = (...tags: string[]): CachePolicy => ({
   revalidate: FALLBACK_REVALIDATE_SECONDS,
 })
 
-const postListSchema = cursorPageSchema(postListItemSchema)
-
 export interface ListPostsParams {
   readonly type?: PostType | undefined
-  readonly sort?: 'newest' | 'popular'
   readonly cursor?: string | undefined
   readonly limit?: number
-  readonly authorSlug?: string
+  readonly authorSlug?: string | undefined
+  readonly category?: string | undefined
+  readonly tag?: string | undefined
 }
 
-export function listPosts(params: ListPostsParams & { q?: string | undefined }) {
-  const hasSearch = params.q !== undefined && params.q !== ''
-  return apiGet('/posts', {
-    schema: postListSchema,
-    query: {
-      type: params.type,
-      q: hasSearch ? params.q : undefined,
-      sort: params.sort ?? 'newest',
-      cursor: params.cursor,
-      limit: params.limit ?? siteConfig.defaultPageSize,
-      authorSlug: params.authorSlug,
-    },
-    cache: hasSearch ? 'no-store' : cached(cacheTags.posts),
-  })
+/** Newest first. An author's posts come from the author route; everything else filters one list. */
+export async function listPosts(params: ListPostsParams) {
+  const limit = params.limit ?? siteConfig.defaultPageSize
+  const page =
+    params.authorSlug === undefined
+      ? await apiGet('/public/content', {
+          schema: rawPageSchema,
+          query: {
+            postType: params.type,
+            category: params.category,
+            tag: params.tag,
+            cursor: params.cursor,
+            limit,
+          },
+          cache: cached(cacheTags.posts),
+        })
+      : await apiGet(`/public/authors/${encodeURIComponent(params.authorSlug)}/content`, {
+          schema: rawPageSchema,
+          query: { cursor: params.cursor, limit },
+          cache: cached(cacheTags.posts),
+        })
+  return { ...page, items: page.items.map((item) => toPostListItem(item)) }
 }
-
-const postArraySchema = z.object({ items: z.array(postListItemSchema) })
 
 export async function getNewestPosts(limit: number) {
-  const data = await apiGet('/posts/newest', {
-    schema: postArraySchema,
-    query: { limit },
-    cache: cached(cacheTags.posts),
-  })
-  return data.items
+  return (await listPosts({ limit })).items
 }
 
-export async function getPopularPosts(limit: number) {
-  const data = await apiGet('/posts/popular', {
-    schema: postArraySchema,
-    query: { limit },
+async function ratingOf(slug: string) {
+  try {
+    const { average, count } = await fetchPublicRating(slug)
+    return { average, count }
+  } catch {
+    return undefined
+  }
+}
+
+/** Best first (up to 20). Unrated content is excluded by the backend, so this can be empty. */
+export async function getPopularPosts(limit: number, type?: PostType) {
+  const raw = await apiGet('/public/popular', {
+    schema: rawPopularSchema,
+    query: { limit, postType: type },
     cache: cached(cacheTags.posts, cacheTags.ratings),
   })
-  return data.items
+  // The list carries no scores; the cached per-post rating fills them in.
+  const ratings = await Promise.all(raw.map((item) => ratingOf(item.slug)))
+  return raw.map((item, index) => toPostListItem(item, ratings[index]))
 }
 
-export async function getPostCounts() {
-  const data = await apiGet('/posts/counts', {
-    schema: postCountsSchema,
+export async function getPostCounts(): Promise<PostCounts> {
+  const rows = await apiGet('/public/post-types', {
+    schema: rawCountsSchema,
     cache: cached(cacheTags.posts),
   })
-  return data.counts
+  const counts: PostCounts = {}
+  for (const row of rows) counts[row.postType] = row.count
+  return counts
 }
 
-export function getPost(type: PostType, slug: string) {
-  return apiGet(`/posts/${type}/${encodeURIComponent(slug)}`, {
-    schema: postDetailSchema,
-    cache: cached(cacheTags.post(type, slug)),
-  })
+/**
+ * The backend finds a post by slug alone. The URL's type only picks the cache tag; the page
+ * compares it with the post's real type and redirects when they differ.
+ */
+export async function getPost(type: PostType, slug: string) {
+  const [raw, rating] = await Promise.all([
+    apiGet(`/public/content/${encodeURIComponent(slug)}`, {
+      schema: rawDetailSchema,
+      cache: cached(cacheTags.posts, cacheTags.post(type, slug)),
+    }),
+    ratingOf(slug),
+  ])
+  return toPostDetail(raw, rating)
 }
 
-export function searchPosts(params: {
-  q: string
-  type?: PostType | undefined
-  cursor?: string | undefined
-}) {
-  return apiGet('/search', {
-    schema: searchResultSchema,
-    query: {
-      q: params.q,
-      type: params.type,
-      cursor: params.cursor,
-      limit: siteConfig.defaultPageSize,
-    },
+export async function searchPosts(params: { q: string; cursor?: string | undefined }) {
+  const page = await apiGet('/public/search', {
+    schema: rawPageSchema,
+    query: { q: params.q, cursor: params.cursor, limit: siteConfig.defaultPageSize },
     cache: 'no-store',
   })
-}
-
-export function getWeeklyQuote() {
-  return apiGet('/quote/weekly', { schema: quoteSchema, cache: cached(cacheTags.posts) })
+  return { ...page, items: page.items.map((item) => toPostListItem(item)) }
 }

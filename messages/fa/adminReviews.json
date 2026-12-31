@@ -1,0 +1,30 @@
+{
+  "title": "نظرها و امتیازها",
+  "lead": "نظرهای تازه را بررسی و تأیید کنید.",
+  "tabs": {
+    "label": "وضعیت نظر",
+    "pending": "در انتظار",
+    "approved": "تأییدشده",
+    "rejected": "ردشده"
+  },
+  "comments": {
+    "caption": "فهرست نظرها",
+    "columns": { "comment": "نظر", "post": "نوشته", "date": "تاریخ", "actions": "کنش‌ها" },
+    "empty": "نظری با این وضعیت نیست.",
+    "openPost": "باز کردن نوشته"
+  },
+  "actions": { "approve": "تأیید", "reject": "رد", "delete": "حذف" },
+  "toasts": { "approved": "نظر تأیید شد.", "rejected": "نظر رد شد.", "deleted": "حذف شد." },
+  "deleteDialog": {
+    "title": "این مورد حذف شود؟",
+    "body": "حذف قابل بازگشت نیست.",
+    "cancel": "انصراف"
+  },
+  "ratings": {
+    "title": "امتیازها",
+    "caption": "فهرست امتیازها",
+    "columns": { "score": "امتیاز", "post": "نوشته", "date": "تاریخ", "actions": "کنش‌ها" },
+    "empty": "هنوز امتیازی ثبت نشده است."
+  },
+  "next": "صفحهٔ بعد"
+}

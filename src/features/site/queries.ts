@@ -3,12 +3,12 @@ import 'server-only'
 import { cache } from 'react'
 
 import { getPostCounts } from '@/lib/api/endpoints/posts'
-import { getPublicSettings } from '@/lib/api/endpoints/settings'
+import { fetchPublicSite } from '@/lib/api/endpoints/site'
 import { logger } from '@/lib/logger/server-logger'
 import type { ShellData } from '@/types/shell'
 
 export const getShellData = cache(async (): Promise<ShellData> => {
-  const [counts, settings] = await Promise.allSettled([getPostCounts(), getPublicSettings()])
+  const [counts, settings] = await Promise.allSettled([getPostCounts(), fetchPublicSite()])
   if (counts.status === 'rejected')
     logger.warn('Shell: post counts unavailable', { err: counts.reason })
   if (settings.status === 'rejected')

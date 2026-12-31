@@ -1,5 +1,17 @@
-import { SectionPlaceholder } from '@/features/admin-shell'
+import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 
-export default function ReviewsPage() {
-  return <SectionPlaceholder section="reviews" />
+import { ReviewsPanel } from '@/features/community'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('adminReviews')
+  return { title: t('title') }
+}
+
+export default async function ReviewsPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  return <ReviewsPanel searchParams={await searchParams} />
 }

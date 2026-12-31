@@ -14,7 +14,8 @@ export const routes = {
   home: () => '/',
   type: (type: PostType) => `/${type}`,
   post: (type: PostType, slug: string) => `/${type}/${encodeURIComponent(slug)}`,
-  search: (params: { q?: string; type?: PostType } = {}) => withQuery('/search', params),
+  search: (params: { q?: string; type?: PostType; category?: string; tag?: string } = {}) =>
+    withQuery('/search', params),
   about: () => '/about',
   author: (slug: string) => `/authors/${encodeURIComponent(slug)}`,
   roshna: () => '/roshna',
@@ -24,6 +25,8 @@ export const routes = {
     newPost: () => '/admin/posts/new',
     editPost: (id: string) => `/admin/posts/${encodeURIComponent(id)}/edit`,
     reviews: () => '/admin/reviews',
+    authors: () => '/admin/authors',
+    taxonomy: () => '/admin/taxonomy',
     users: () => '/admin/users',
     settings: () => '/admin/settings',
     profile: () => '/admin/profile',

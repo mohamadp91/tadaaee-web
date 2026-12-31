@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 import { mediaKindSchema, mediaSchema } from './media.schema'
 import { postTypeSchema } from './post-type.schema'
+import { termRefSchema } from './public-content.schema'
 
 export const postAuthorSchema = z.object({
   id: z.string(),
@@ -34,6 +35,7 @@ export const postListItemSchema = z.object({
   ratingAverage: z.number().min(0).max(5),
   ratingCount: z.number().int().nonnegative(),
   readingMinutes: z.number().int().nonnegative().nullish(),
+  terms: z.array(termRefSchema).optional(),
 })
 export type PostListItem = z.infer<typeof postListItemSchema>
 

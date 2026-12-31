@@ -8,7 +8,13 @@ import type { PostCounts } from '@/types/shell'
 import styles from '@styles/layouts/masthead.module.css'
 import containerStyles from '@styles/layouts/container.module.css'
 import { MobileMenu, NavLink, SectionsMenu, type NavLabels, type NavTypeItem } from './nav-menu'
-export async function Masthead({ counts }: { counts: PostCounts }) {
+export async function Masthead({
+  counts,
+  siteTitle,
+}: {
+  counts: PostCounts
+  siteTitle?: string | undefined
+}) {
   const [t, tt, common] = await Promise.all([
     getTranslations('nav'),
     getTranslations('postTypes'),
@@ -42,7 +48,7 @@ export async function Masthead({ counts }: { counts: PostCounts }) {
       <div className={containerStyles.wide}>
         <div className={styles.bar}>
           <Link href={routes.home()} className={styles.wordmark} aria-label={t('home')}>
-            {common('siteName')}
+            {siteTitle ?? common('siteName')}
           </Link>
           <nav aria-label={t('primary')} className="hidden flex-1 items-center gap-7 md:flex">
             <div className="hidden flex-1 items-center gap-7 lg:flex">
@@ -56,7 +62,9 @@ export async function Masthead({ counts }: { counts: PostCounts }) {
                     currentClassName={styles.current}
                   >
                     <span className={styles.linkName}>{i.name}</span>
-                    <span className={styles.linkSecondary}>({i.secondary})</span>
+                    {i.secondary === '' ? null : (
+                      <span className={styles.linkSecondary}>({i.secondary})</span>
+                    )}
                   </NavLink>
                 ))}
             </div>

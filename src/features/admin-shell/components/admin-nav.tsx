@@ -43,6 +43,10 @@ export function AdminNav({ items }: AdminNavProps) {
         return t('nav.posts')
       case 'reviews':
         return t('nav.reviews')
+      case 'authors':
+        return t('nav.authors')
+      case 'taxonomy':
+        return t('nav.taxonomy')
       case 'users':
         return t('nav.users')
       case 'settings':

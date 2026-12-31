@@ -52,3 +52,7 @@
 .article :global(.footnotes) ol {
   @apply mb-0;
 }
+.article > :where(p):last-child::after {
+  content: '';
+  @apply ms-2.5 inline-block size-2.5 rounded-full bg-gold align-middle;
+}

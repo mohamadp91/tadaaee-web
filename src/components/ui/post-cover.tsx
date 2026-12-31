@@ -34,12 +34,12 @@ export function PostCover({
     <div
       aria-hidden="true"
       className={cn(
-        'relative flex aspect-[4/3] w-full items-center justify-center bg-teal-tint font-display text-3xl font-bold text-teal',
+        '@container relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border border-rule bg-teal font-display font-bold text-paper',
         className,
       )}
     >
-      {typeName}
-      <span className="absolute end-3 top-3 size-2 rounded-full bg-gold" />
+      <span className="text-[28cqw] leading-none">{typeName}</span>
+      <span className="absolute end-[5cqw] top-[5cqw] size-[5cqw] rounded-full bg-gold" />
     </div>
   )
 }

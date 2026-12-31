@@ -1,18 +1,12 @@
 {
   "byAuthor": "نویسنده: {name}",
-  "contentAuthor": "نویسندهٔ متن: {name}",
   "poet": "شاعر: {name}",
   "created": "ایجاد: {date} ({gregorian})",
-  "updated": "به‌روزرسانی: {date}",
   "tags": "برچسب‌ها:",
   "more": "بیشتر از «{name}»",
-  "ratingTitle": "امتیاز خوانندگان",
-  "ratingCount": "{count, number} نظر",
-  "noRating": "هنوز امتیازی ثبت نشده است.",
   "share": "اشتراک‌گذاری",
   "shareCopied": "پیوند کپی شد.",
   "coverAlt": "تصویر شاخص «{title}»",
-  "attachments": "پیوست",
   "body": "متن نوشته",
   "aside": "امتیاز و اشتراک‌گذاری"
 }

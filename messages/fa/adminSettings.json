@@ -1,0 +1,23 @@
+{
+  "title": "تنظیمات سایت",
+  "lead": "این متن‌ها در صفحهٔ اول و بخش‌های عمومی سایت نمایش داده می‌شوند.",
+  "fields": {
+    "title": "نام سایت",
+    "description": "توضیح کوتاه",
+    "descriptionHint": "حداکثر {max, number} نویسه.",
+    "about": "دربارهٔ تداعی",
+    "aboutHint": "حداکثر {max, number} نویسه."
+  },
+  "social": {
+    "title": "پیوند شبکه‌های اجتماعی",
+    "empty": "پیوندی ثبت نشده است.",
+    "itemLabel": "پیوند {n, number}",
+    "platform": "نام شبکه",
+    "url": "نشانی (https)",
+    "add": "افزودن پیوند",
+    "removeItem": "برداشتن پیوند {n, number}",
+    "limit": "حداکثر {max, number} پیوند."
+  },
+  "save": "ذخیره",
+  "saved": "تنظیمات ذخیره شد."
+}

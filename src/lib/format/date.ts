@@ -19,6 +19,8 @@ const jalaliYear = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
 
 export const formatJalali = (iso: string): string => jalali.format(new Date(iso))
 
+export const formatDate = formatJalali
+
 export const formatGregorian = (iso: string): string => gregorian.format(new Date(iso))
 
 export const currentJalaliYear = (now: Date = new Date()): string => jalaliYear.format(now)

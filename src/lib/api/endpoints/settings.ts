@@ -1,13 +1,6 @@
 import 'server-only'
 
-import { siteSettingsSchema } from '@/schemas/settings.schema'
+import { fetchPublicSite } from './site'
 
-import { cacheTags } from '../cache-tags'
-import { apiGet } from '../server-client'
-
-export function getPublicSettings() {
-  return apiGet('/settings/public', {
-    schema: siteSettingsSchema,
-    cache: { tags: [cacheTags.settings], revalidate: 3600 },
-  })
-}
+/** Public site settings: the backend shape (title, description, about, socialLinks). */
+export const getPublicSettings = fetchPublicSite

@@ -1,6 +1,7 @@
 export {
-  loadAuthorPosts,
+  loadAuthor,
   loadNewestPosts,
+  loadPopularPage,
   loadPost,
   loadPostPage,
   loadRelatedPosts,

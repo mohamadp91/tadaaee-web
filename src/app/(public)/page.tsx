@@ -1,24 +1,47 @@
+import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 
-import { POST_TYPES } from '@/config/post-types'
+import { JsonLd } from '@/components/seo/json-ld'
+import { LandingPage, loadLanding } from '@/features/landing'
+import { getShellData } from '@/features/site'
+import { websiteLd } from '@/lib/seo/json-ld'
+import { buildMetadata } from '@/lib/seo/metadata'
+import { loadAuthor } from '@/features/posts'
+import { siteConfig } from '@/config/site'
 
-/** Foundation placeholder. Branch 2 replaces it with the designed landing page. */
+export async function generateMetadata(): Promise<Metadata> {
+  const [common, seo, shell] = await Promise.all([
+    getTranslations('common'),
+    getTranslations('seo'),
+    getShellData(),
+  ])
+  const description = shell.settings?.description
+  return buildMetadata({
+    title: shell.settings?.title ?? common('siteName'),
+    description:
+      description === undefined || description === '' ? seo('defaultDescription') : description,
+    path: '/',
+  })
+}
+
 export default async function HomePage() {
-  const common = await getTranslations('common')
-  const types = await getTranslations('postTypes')
-
+  const [common, seo, shell, data, author] = await Promise.all([
+    getTranslations('common'),
+    getTranslations('seo'),
+    getShellData(),
+    loadLanding(),
+    loadAuthor(siteConfig.authorSlug),
+  ])
+  const description = shell.settings?.description
   return (
     <>
-      <h1 className="text-6xl">{common('siteName')}</h1>
-      <ul className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-        {POST_TYPES.map((type) => (
-          <li key={type} className="border-t-2 border-ink pt-3">
-            <h2 className="text-3xl">{types(`${type}.name`)}</h2>
-            <p className="font-bold text-teal">{types(`${type}.secondary`)}</p>
-            <p className="text-ink-2">{types(`${type}.description`)}</p>
-          </li>
-        ))}
-      </ul>
+      {websiteLd(
+        common('siteName'),
+        description === undefined || description === '' ? seo('defaultDescription') : description,
+      ).map((item, index) => (
+        <JsonLd key={index} data={item} />
+      ))}
+      <LandingPage shell={shell} data={data} author={author} />
     </>
   )
 }

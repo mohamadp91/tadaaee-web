@@ -13,11 +13,11 @@ export async function PublicShell({ shell, children }: { shell: ShellData; child
     <>
       <SkipLink label={t('skipToContent')} />
       <DomainRail />
-      <Masthead counts={shell.counts} />
+      <Masthead counts={shell.counts} siteTitle={shell.settings?.title} />
       <main id="main-content" tabIndex={-1} className="outline-none">
         {children}
       </main>
-      <Footer contact={shell.settings?.contact ?? null} />
+      <Footer settings={shell.settings} />
     </>
   )
 }

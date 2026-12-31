@@ -14,6 +14,10 @@ export function withParams(path: string, params: Record<string, string | undefin
 
 export const isPlausibleCursor = (value: string): boolean => /^[A-Za-z0-9_-]{1,512}$/.test(value)
 
+/** A slug the backend accepts: letters, digits, hyphen or half-space between words. */
+export const isPlausibleSlug = (value: string): boolean =>
+  value.length <= 160 && /^[\p{L}\p{M}\p{N}]+(?:[-\u200c][\p{L}\p{M}\p{N}]+)*$/u.test(value)
+
 export function decodeSegment(value: string): string {
   try {
     return decodeURIComponent(value)

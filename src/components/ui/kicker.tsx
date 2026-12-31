@@ -13,7 +13,13 @@ export function Kicker({
 }) {
   return (
     <p className={cn(styles.kicker, className)}>
-      {name} <span className={styles.secondary}>({secondary})</span>
+      {name}
+      {secondary === '' ? null : (
+        <>
+          {' '}
+          <span className={styles.secondary}>({secondary})</span>
+        </>
+      )}
     </p>
   )
 }

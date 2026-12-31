@@ -1,15 +1,29 @@
 @reference "../globals.css";
+
 .item {
-  @apply grid gap-x-6 gap-y-3 border-t border-rule py-6 sm:grid-cols-[200px_1fr];
+  --cover: 200px;
+  @apply grid gap-x-6 gap-y-3 border-t border-rule py-5 sm:grid-cols-[var(--cover)_1fr];
+}
+.feature {
+  --cover: 260px;
+}
+.small {
+  --cover: 140px;
 }
 .title {
-  @apply font-display text-3xl leading-tight font-bold sm:text-4xl;
+  @apply font-display text-[26px] leading-snug font-bold sm:text-[30px];
+}
+.feature .title {
+  @apply sm:text-[40px];
+}
+.small .title {
+  @apply sm:text-[26px];
 }
 .title a {
   @apply hover:text-teal hover:underline;
 }
 .excerpt {
-  @apply text-ink-2;
+  @apply text-[19px] leading-[1.8] text-ink-2;
 }
 .meta {
   @apply flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-ink-meta;
