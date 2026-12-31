@@ -114,7 +114,9 @@ export function SectionsMenu({
                   aria-current={isCurrent(pathname, i.href) ? 'page' : undefined}
                 >
                   <span className="block font-display text-3xl font-bold">{i.name}</span>
-                  <span className="block font-bold text-teal">{i.secondary}</span>
+                  {i.secondary === '' ? null : (
+                    <span className="block font-bold text-teal">{i.secondary}</span>
+                  )}
                   <span className="block text-ink-2">{i.description}</span>
                   <span className="mt-1 block text-sm text-ink-meta">
                     {i.countText}
@@ -179,7 +181,9 @@ export function MobileMenu({
                 >
                   <span>
                     <span className="font-display text-3xl font-bold">{i.name}</span>{' '}
-                    <span className="text-ink-meta">({i.secondary})</span>
+                    {i.secondary === '' ? null : (
+                      <span className="text-ink-meta">({i.secondary})</span>
+                    )}
                   </span>
                   <span className="text-sm text-ink-meta">{i.countText}</span>
                 </Link>

@@ -22,7 +22,7 @@ import { listMediaAction } from '../actions'
 
 interface MediaDialogProps {
   readonly open: boolean
-  readonly mode: 'cover' | 'body'
+  readonly mode: 'cover' | 'body' | 'portrait'
   readonly onClose: () => void
   readonly onSelect: (media: MediaItem, alt: string) => void
 }
@@ -57,7 +57,7 @@ function MediaLibrary({
   mode,
   onSelect,
 }: {
-  readonly mode: 'cover' | 'body'
+  readonly mode: 'cover' | 'body' | 'portrait'
   readonly onSelect: (media: MediaItem, alt: string) => void
 }) {
   const t = useTranslations('adminEditor')
@@ -197,7 +197,11 @@ function MediaLibrary({
               disabled={mode === 'body' && alt.trim() === ''}
               onClick={() => onSelect(selected, alt.trim())}
             >
-              {mode === 'body' ? t('media.insert') : t('media.use')}
+              {mode === 'body'
+                ? t('media.insert')
+                : mode === 'cover'
+                  ? t('media.use')
+                  : t('media.usePortrait')}
             </Button>
           </div>
         </div>

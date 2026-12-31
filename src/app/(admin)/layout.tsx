@@ -21,6 +21,10 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     'adminProfile',
     'adminPosts',
     'adminEditor',
+    'adminReviews',
+    'adminSettings',
+    'adminAuthors',
+    'adminTaxonomy',
     'postTypes',
     'validation',
   ])

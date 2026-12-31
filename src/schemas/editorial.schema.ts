@@ -52,7 +52,7 @@ export const bodySchema = z.discriminatedUnion('type', [
 ])
 
 /* Pages (cursor pagination, backend common/http paginated()). */
-const pageOf = <T extends z.ZodType>(item: T) =>
+export const pageOf = <T extends z.ZodType>(item: T) =>
   z.object({
     items: z.array(item),
     nextCursor: z.string().nullable(),

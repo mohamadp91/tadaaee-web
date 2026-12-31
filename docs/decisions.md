@@ -224,3 +224,66 @@ endpoints. Use `API_MODE=live` for branch 4.
 **D-32 Post type rules.** A story-body post can take any type except `shabahang`; a poem can only be
 `shabahang`. The backend enforces it (`POST_TYPE_BODY_MISMATCH`, `CONTENT_TYPE_FIXED`), the editor
 hides the choices that would fail.
+
+**D-33 Ratings and comments follow the backend, not the contract's “reviews”.** The backend has
+moderated comments (name and text, no email, no rating attached) and separate anonymous ratings
+(1 to 5, one per browser, recognised by its own `tadaee_voter` cookie). The front end has the same
+two parts. The review form with name, optional email, rating and text is no longer a thing.
+
+**D-34 The voter cookie is relayed like the session cookies.** The browser's `tadaee_voter` is
+forwarded on rating calls and a new one from the backend is set back (HttpOnly, Lax, path `/`).
+The visitor's own vote (`mine`) is read through an action on first interaction, never on page view,
+so public pages stay cacheable and add no per-visit request.
+
+**D-35 Community data is cached for five minutes.** Comments and rating averages use the tag
+`community:{slug}` with `revalidate: 300`. Moderation cannot name the slug (the comment list only
+returns `contentId`), so an approval shows up on the public page within five minutes. A backend
+webhook calling `/api/revalidate` with that tag would make it instant.
+
+**D-36 Not built, backend has no endpoint:** the Roshna like and popular-from-ratings. Proposed
+backend: `POST /public/roshna/like` returning `{ likes }` (one per voter hash, like ratings) with
+`likes` also in `GET /public/site`; and `GET /public/content?sort=popular` (or
+`/public/content/popular?limit=`) ordered by rating.
+
+**D-37 Roshna is a static page.** Text in `messages/fa/roshna.json`, domain and logo in
+`src/config/roshna.ts` (the domain is a placeholder until the real one is known). No like button,
+no member list, no backend. Supersedes contract 2.2, 9.4 and the `roshna` setting.
+
+**D-38 Site settings follow the backend.** Four fields: title, description, about, up to 10 https
+social links; saved as a whole (`PUT /admin/site-settings`). Hero image, hero subtitle, quote of the
+week, contact details, SEO defaults and default covers do not exist on the backend and are static
+front-end content unless the backend adds them. Saving expires the `settings` cache tag.
+
+**D-39 Authors follow the backend.** Fields: name, slug, bio, portrait (image), optional team title
+and team order (members with a team title appear in `/public/team`), and an optional linked user
+(unique per user). There is no delete endpoint, so none in the UI. Pages: `/admin/authors`.
+
+**D-40 Categories and tags: manage only.** `/admin/taxonomy` creates, renames and deletes terms.
+Assigning terms to a post is blocked until the backend returns a post's current `termIds`
+(`PUT .../terms` replaces everything, so a blind picker would erase terms). Deleting a term removes
+it from all posts, and the dialog says so.
+
+**D-41 Quill audit finding.** `npm audit --omit=dev` currently reports one low-severity advisory
+for Quill 2.0.3's HTML export feature. This app does not use Quill HTML export; it reads Delta and
+converts it to the backend body model. The audit suggests a forced version change, so the current
+version is retained pending a compatible upstream fix. Recheck before release.
+
+**D-42 The public layer is an adapter over the backend.** `lib/public/adapt.ts` turns backend items into
+the existing view types, so the post components, schemas and shell stay unchanged. Public pages need
+`API_MODE=live`; the contract-shaped public mock is no longer used.
+
+**D-43 Rendering.** A story body becomes escaped HTML (bold, https links, headings 2 and 3, quotes,
+images through `/api/media/{id}`); a poem becomes one `poem-free` paragraph per stanza. Italic is
+dropped (no Persian italics, no `<em>` in the sanitizer), so the editor's italic button has no effect
+on the public site and should be removed.
+
+**D-44 What the backend does not provide.** List items carry no ratings (popular items get theirs from
+the cached rating endpoint, other lists show none); search has no post-type filter and no total, so
+there is no per-type search and no result counts; there is no weekly quote, hero image, phone or
+email. These are omitted, not faked.
+
+**D-45 The author page is generic** (`/authors/[slug]`, any author); the footer and landing link to
+`siteConfig.authorSlug`, which must exist as an author. Footer social links are the settings' own list.
+
+**D-46 `force-dynamic` stays** on the public layout, sitemap and feed until the production build can
+reach the backend. Until then public pages are not cached (performance cost, recorded).

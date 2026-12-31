@@ -4,7 +4,14 @@ import { cache } from 'react'
 
 import type { PostType } from '@/config/post-types'
 import { siteConfig } from '@/config/site'
-import { getNewestPosts, getPost, listPosts, type ListPostsParams } from '@/lib/api/endpoints/posts'
+import { getPublicAuthor } from '@/lib/api/endpoints/public-authors'
+import {
+  getNewestPosts,
+  getPopularPosts,
+  getPost,
+  listPosts,
+  type ListPostsParams,
+} from '@/lib/api/endpoints/posts'
 import { ApiError, hasFieldError } from '@/lib/errors/api-error'
 import { logger } from '@/lib/logger/server-logger'
 import type { PostDetail, PostListItem } from '@/schemas/post.schema'
@@ -30,9 +37,7 @@ export async function loadRelatedPosts(type: PostType, excludeId: string): Promi
 
 export type PostPage = Awaited<ReturnType<typeof listPosts>>
 
-export async function loadPostPage(
-  params: ListPostsParams & { q?: string | undefined },
-): Promise<PostPage | 'bad-cursor'> {
+export async function loadPostPage(params: ListPostsParams): Promise<PostPage | 'bad-cursor'> {
   try {
     return await listPosts(params)
   } catch (error) {
@@ -41,14 +46,24 @@ export async function loadPostPage(
   }
 }
 
-export async function loadAuthorPosts(limit: number): Promise<PostListItem[]> {
+/** Up to 20, best first; empty when nothing is rated yet. A failure is an empty list. */
+export async function loadPopularPage(type: PostType | undefined, limit: number) {
   try {
-    return (await listPosts({ authorSlug: siteConfig.authorSlug, limit })).items
+    return await getPopularPosts(limit, type)
   } catch (error) {
-    logger.warn('Author posts unavailable', { err: error })
+    logger.warn('Popular posts unavailable', { type, err: error })
     return []
   }
 }
+
+export const loadAuthor = cache(async (slug: string) => {
+  try {
+    return await getPublicAuthor(slug)
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null
+    throw error
+  }
+})
 
 export async function loadNewestPosts(limit: number): Promise<PostListItem[]> {
   return getNewestPosts(limit)

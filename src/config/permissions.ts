@@ -41,7 +41,8 @@ export function can(role: Role, permission: Permission): boolean {
   return BY_ROLE[role].includes(permission)
 }
 
-export type AdminNavKey = 'posts' | 'reviews' | 'users' | 'settings' | 'profile'
+export type AdminNavKey =
+  'posts' | 'reviews' | 'authors' | 'taxonomy' | 'users' | 'settings' | 'profile'
 
 interface NavEntry {
   readonly key: AdminNavKey
@@ -52,6 +53,8 @@ interface NavEntry {
 const NAV: readonly NavEntry[] = [
   { key: 'posts', permission: 'content.create', href: routes.admin.posts() },
   { key: 'reviews', permission: 'comments.moderate', href: routes.admin.reviews() },
+  { key: 'authors', permission: 'authors.manage', href: routes.admin.authors() },
+  { key: 'taxonomy', permission: 'taxonomy.manage', href: routes.admin.taxonomy() },
   { key: 'users', permission: 'users.manage', href: routes.admin.users() },
   { key: 'settings', permission: 'site_settings.manage', href: routes.admin.settings() },
   { key: 'profile', permission: 'profile.manage', href: routes.admin.profile() },

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { cn } from '@/lib/cn'
 import { getTranslations } from 'next-intl/server'
 import type { ReactNode } from 'react'
 import { Kicker } from '@/components/ui/kicker'
@@ -14,10 +15,12 @@ export async function PostListItem({
   post,
   headingLevel = 2,
   snippet,
+  size = 'default',
 }: {
   post: Post
   headingLevel?: 2 | 3
   snippet?: ReactNode
+  size?: 'default' | 'feature' | 'small'
 }) {
   const [tt, common, media] = await Promise.all([
     getTranslations('postTypes'),
@@ -29,7 +32,13 @@ export async function PostListItem({
   const typeName = tt(`${post.type}.name`)
   const kinds = post.mediaKinds.map((k) => media(`kinds.${k}`)).join(' · ')
   return (
-    <article className={styles.item}>
+    <article
+      className={cn(
+        styles.item,
+        size === 'feature' && styles.feature,
+        size === 'small' && styles.small,
+      )}
+    >
       <Link href={href} tabIndex={-1} aria-hidden="true" className="block">
         <PostCover media={post.cover} typeName={typeName} alt="" className="aspect-[4/3]" />
       </Link>
