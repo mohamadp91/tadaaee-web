@@ -183,10 +183,10 @@ export default async function PostPage({ params }: Props) {
           <div
             className={`${containerStyles.wide} flex flex-col gap-10 pt-10 pb-14 lg:flex-row lg:gap-20`}
           >
-            <div className="lg:w-[520px]">
+            <section aria-label={t('body')} className="lg:w-[520px]">
               <PoemBody html={post.contentHtml} />
               {tags}
-            </div>
+            </section>
             {aside}
           </div>
         </div>
@@ -206,13 +206,13 @@ export default async function PostPage({ params }: Props) {
               </div>
             )}
             <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-14">
-              <div className="lg:w-[620px]">
+              <section aria-label={t('body')} className="lg:w-[620px]">
                 <ArticleBody
                   html={post.contentHtml}
                   labels={{ open: media('image.open'), close: media('image.close') }}
                 />
                 {tags}
-              </div>
+              </section>
               {aside}
             </div>
           </div>

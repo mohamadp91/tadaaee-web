@@ -10,7 +10,7 @@ export async function RoshnaBand() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8">
         <div>
           <h2 id="roshna-band" className="font-display text-2xl font-bold">
-            {t('band.kicker')}
+            {t('band.title')}
           </h2>
           <p className="text-ink-2">{t('band.text')}</p>
         </div>
