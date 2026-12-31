@@ -7,7 +7,13 @@ import { formatRating } from '@/lib/format/number'
 import { rethrowFrameworkErrors } from '@/lib/next-compat'
 
 /** Sticky side column: the readers' rating, a link to the form, and a slot for sharing. */
-export async function PostAside({ slug, share }: { readonly slug: string; readonly share: ReactNode }) {
+export async function PostAside({
+  slug,
+  share,
+}: {
+  readonly slug: string
+  readonly share: ReactNode
+}) {
   const [t, common] = await Promise.all([getTranslations('reviews'), getTranslations('common')])
   let rating: { average: number; count: number } | null = null
   try {
@@ -24,7 +30,9 @@ export async function PostAside({ slug, share }: { readonly slug: string; readon
         <p className="text-ink-2">{t('aside.none')}</p>
       ) : (
         <>
-          <p className="font-display text-[54px] leading-[1.1] font-bold">{formatRating(rating.average)}</p>
+          <p className="font-display text-[54px] leading-[1.1] font-bold">
+            {formatRating(rating.average)}
+          </p>
           <p className="flex items-center gap-2">
             <RatingDots
               average={rating.average}

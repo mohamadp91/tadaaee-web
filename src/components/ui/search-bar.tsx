@@ -38,7 +38,10 @@ export function SearchBar({
       />
       <button
         type="submit"
-        className={cn('rounded-xs bg-teal px-6 font-bold text-paper hover:bg-teal-deep', SIZES[size].split(' ')[0])}
+        className={cn(
+          'rounded-xs bg-teal px-6 font-bold text-paper hover:bg-teal-deep',
+          SIZES[size].split(' ')[0],
+        )}
       >
         {submitLabel}
       </button>

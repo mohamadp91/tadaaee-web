@@ -7,7 +7,6 @@ import {
   deleteCommentRequest,
   deleteRatingRequest,
   fetchApprovedComments,
-  fetchMyRating,
   rateRequest,
   setCommentStatusRequest,
 } from '@/lib/api/endpoints/community'
@@ -20,7 +19,6 @@ import {
   moreCommentsInputSchema,
   ratingInputSchema,
   setCommentStatusInputSchema,
-  slugInputSchema,
 } from '@/schemas/community.schema'
 
 const authorize = (permission: Permission) => async () => {

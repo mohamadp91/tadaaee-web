@@ -35,7 +35,10 @@ export default async function AboutPage() {
             ))}
           </div>
           <section aria-labelledby="sections-title" className="flex-1">
-            <h2 id="sections-title" className="mb-2.5 font-display text-[34px] leading-tight font-bold">
+            <h2
+              id="sections-title"
+              className="mb-2.5 font-display text-[34px] leading-tight font-bold"
+            >
               {t('sections')}
             </h2>
             <div className="mb-2 h-[3px] border-t-2 border-b border-t-ink border-b-rule" />

@@ -16,11 +16,20 @@ export default async function RoshnaPage() {
     <article className={`${containerStyles.wide} py-14 md:pb-24`}>
       <header className="flex flex-col items-start gap-8 md:flex-row md:items-center md:gap-10">
         {ROSHNA.logo === null ? null : (
-          <Image src={ROSHNA.logo} alt={t('logoAlt')} width={180} height={180} unoptimized priority />
+          <Image
+            src={ROSHNA.logo}
+            alt={t('logoAlt')}
+            width={180}
+            height={180}
+            unoptimized
+            priority
+          />
         )}
         <div>
           <p className="font-bold text-teal">{t('kicker')}</p>
-          <h1 className="font-display text-6xl leading-tight font-bold md:text-[112px]">{t('title')}</h1>
+          <h1 className="font-display text-6xl leading-tight font-bold md:text-[112px]">
+            {t('title')}
+          </h1>
           <p className="text-2xl text-ink-2">{t('subtitle')}</p>
         </div>
       </header>
@@ -43,7 +52,10 @@ export default async function RoshnaPage() {
 
       {ROSHNA.members.length === 0 ? null : (
         <section aria-labelledby="members-title" className="mt-12">
-          <h2 id="members-title" className="mb-2.5 font-display text-[40px] leading-tight font-bold">
+          <h2
+            id="members-title"
+            className="mb-2.5 font-display text-[40px] leading-tight font-bold"
+          >
             {t('members')}
           </h2>
           <div className="mb-4 h-[3px] border-t-2 border-b border-t-ink border-b-rule" />

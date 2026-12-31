@@ -23,6 +23,14 @@ interface Props {
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
+type ItemsOf<T> = T extends { items: infer Items extends readonly unknown[] }
+  ? Items[number]
+  : never
+
+type PostItem =
+  | ItemsOf<Awaited<ReturnType<typeof loadSearch>>>
+  | ItemsOf<Awaited<ReturnType<typeof loadPostPage>>>
+
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getTranslations('seo')
   return buildMetadata({
@@ -46,7 +54,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const searching = q !== undefined
   const tooShort = searching && q.length < siteConfig.searchMinLength
 
-  let items: readonly any[] = []
+  let items: PostItem[] = []
   let nextCursor: string | null = null
 
   if (searching && !tooShort) {
@@ -72,10 +80,20 @@ export default async function SearchPage({ searchParams }: Props) {
     <>
       <DoubleRule />
       <div className={`${containerStyles.wide} flex flex-col gap-5 pt-14 pb-24`}>
-        <h1 className="text-base font-bold text-teal">{searching ? t('title') : t('browseTitle')}</h1>
-        <SearchBar action={base} defaultValue={q} label={t('label')} submitLabel={t('submit')} size="xl" />
+        <h1 className="text-base font-bold text-teal">
+          {searching ? t('title') : t('browseTitle')}
+        </h1>
+        <SearchBar
+          action={base}
+          defaultValue={q}
+          label={t('label')}
+          submitLabel={t('submit')}
+          size="xl"
+        />
 
-        {tooShort ? <p role="status">{t('tooShort', { min: siteConfig.searchMinLength })}</p> : null}
+        {tooShort ? (
+          <p role="status">{t('tooShort', { min: siteConfig.searchMinLength })}</p>
+        ) : null}
         {searching && !tooShort && items.length === 0 ? (
           <p role="status">{t('empty', { query: q })}</p>
         ) : null}

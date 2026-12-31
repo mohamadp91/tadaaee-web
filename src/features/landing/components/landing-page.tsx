@@ -54,7 +54,7 @@ export async function LandingPage({
           >
             {hero?.title ?? t('hero.default.title')}
           </h1>
-          <p className="mb-5 text-xl leading-[1.8] text-ink-2 text-pretty md:text-[26px]">
+          <p className="mb-5 text-xl leading-[1.8] text-pretty text-ink-2 md:text-[26px]">
             {hero?.subtitle ?? t('hero.default.subtitle')}
           </p>
           <div>
@@ -92,7 +92,10 @@ export async function LandingPage({
 
       {/* Types map */}
       <section aria-labelledby="types-title" className={`${wide} pt-14 md:pt-[88px]`}>
-        <h2 id="types-title" className="mb-2.5 font-display text-4xl leading-tight font-bold md:text-[52px]">
+        <h2
+          id="types-title"
+          className="mb-2.5 font-display text-4xl leading-tight font-bold md:text-[52px]"
+        >
           {t('types.title')}
         </h2>
         <div className="mb-6 h-[3px] border-y-0 border-t-2 border-b border-t-ink border-b-rule" />
@@ -107,11 +110,16 @@ export async function LandingPage({
                 >
                   {tt(`${type}.name`)}
                 </Link>
-                {secondary === '' ? null : <p className="text-[17px] text-ink-meta">({secondary})</p>}
+                {secondary === '' ? null : (
+                  <p className="text-[17px] text-ink-meta">({secondary})</p>
+                )}
                 <p className="mt-2 mb-1.5 text-lg leading-[1.8] text-ink-2">
                   {tt(`${type}.description`)}
                 </p>
-                <Link href={routes.type(type)} className="font-bold text-teal underline underline-offset-4">
+                <Link
+                  href={routes.type(type)}
+                  className="font-bold text-teal underline underline-offset-4"
+                >
                   {t('types.count', { count: shell.counts[type] ?? 0 })}
                 </Link>
               </li>
@@ -127,7 +135,9 @@ export async function LandingPage({
             {t('newest.title')}
           </h2>
           <div className="mb-2 h-[3px] border-t-2 border-b border-t-ink border-b-rule" />
-          {newest === undefined ? null : <PostListItem post={newest} headingLevel={3} size="feature" />}
+          {newest === undefined ? null : (
+            <PostListItem post={newest} headingLevel={3} size="feature" />
+          )}
           {restNewest.map((post) => (
             <PostListItem key={post.id} post={post} headingLevel={3} />
           ))}
@@ -138,7 +148,10 @@ export async function LandingPage({
 
         {data.popular.length === 0 ? null : (
           <section aria-labelledby="popular-title">
-            <h2 id="popular-title" className="mb-2.5 font-display text-[40px] leading-tight font-bold">
+            <h2
+              id="popular-title"
+              className="mb-2.5 font-display text-[40px] leading-tight font-bold"
+            >
               {t('popular.title')}
             </h2>
             <div className="mb-2 h-[3px] border-t-2 border-b border-t-ink border-b-rule" />
@@ -152,7 +165,10 @@ export async function LandingPage({
 
       {/* Weekly quote (config; hidden when empty) */}
       {WEEKLY_QUOTE === null ? null : (
-        <section aria-labelledby="quote-title" className="mt-14 bg-sage py-14 md:mt-[88px] md:py-20">
+        <section
+          aria-labelledby="quote-title"
+          className="bg-sage mt-14 py-14 md:mt-[88px] md:py-20"
+        >
           <div className={wide}>
             <h2 id="quote-title" className="mb-2.5 text-base font-bold text-teal">
               {t('quote.title')}
@@ -186,7 +202,10 @@ export async function LandingPage({
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-20">
           <div className="flex-1">
             <p className="font-bold text-teal">{t('about.title')}</p>
-            <h2 id="about-title" className="mb-2.5 font-display text-4xl leading-tight font-bold md:text-[44px]">
+            <h2
+              id="about-title"
+              className="mb-2.5 font-display text-4xl leading-tight font-bold md:text-[44px]"
+            >
               {t('about.heading')}
             </h2>
             <p className="mb-3 max-w-[620px] text-xl leading-loose text-ink-2 md:text-[22px]">
@@ -214,7 +233,9 @@ export async function LandingPage({
               <div>
                 <p className="font-bold text-teal">{t('author.label')}</p>
                 <p className="font-display text-3xl leading-tight font-bold">{author.name}</p>
-                {author.teamTitle === null ? null : <p className="text-ink-2">{author.teamTitle}</p>}
+                {author.teamTitle === null ? null : (
+                  <p className="text-ink-2">{author.teamTitle}</p>
+                )}
                 <p className="mt-2">
                   <ArrowLink href={routes.author(author.slug)}>{t('author.link')}</ArrowLink>
                 </p>

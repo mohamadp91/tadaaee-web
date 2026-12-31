@@ -12,7 +12,6 @@ import { PostCompactItem } from '@/components/post/post-compact-item'
 import { ShareButton } from '@/components/post/share-button'
 import { JsonLd } from '@/components/seo/json-ld'
 import { PostCover } from '@/components/ui/post-cover'
-{/** eslint-disable-next-line */""}
 import { isPostType } from '@/config/post-types'
 import { routes } from '@/config/routes'
 import { loadPost, loadRelatedPosts } from '@/features/posts'
@@ -85,7 +84,7 @@ export default async function PostPage({ params }: Props) {
         {post.title}
       </h1>
       {post.excerpt && !isPoem ? (
-        <p className="mb-4 max-w-[760px] text-xl leading-[1.8] text-ink-2 text-pretty md:text-2xl">
+        <p className="mb-4 max-w-[760px] text-xl leading-[1.8] text-pretty text-ink-2 md:text-2xl">
           {post.excerpt}
         </p>
       ) : null}
@@ -94,7 +93,9 @@ export default async function PostPage({ params }: Props) {
         <Link href={routes.author(post.author.id)} className="font-bold text-ink hover:underline">
           {isPoem ? t('poet', { name: authorName }) : t('byAuthor', { name: authorName })}
         </Link>
-        <span aria-hidden="true" className="text-gold">·</span>
+        <span aria-hidden="true" className="text-gold">
+          ·
+        </span>
         <span>
           {t('created', {
             date: formatJalali(post.publishedAt),
@@ -103,7 +104,9 @@ export default async function PostPage({ params }: Props) {
         </span>
         {post.readingMinutes ? (
           <>
-            <span aria-hidden="true" className="text-gold">·</span>
+            <span aria-hidden="true" className="text-gold">
+              ·
+            </span>
             <span>{common('readingMinutes', { minutes: post.readingMinutes })}</span>
           </>
         ) : null}
@@ -117,7 +120,10 @@ export default async function PostPage({ params }: Props) {
         slug={post.slug}
         share={
           <div className="flex flex-col gap-2.5">
-            <ShareButton title={post.title} labels={{ share: t('share'), copied: t('shareCopied') }} />
+            <ShareButton
+              title={post.title}
+              labels={{ share: t('share'), copied: t('shareCopied') }}
+            />
             <Link
               href={routes.author(post.author.id)}
               className="font-bold text-teal underline underline-offset-4"
@@ -174,7 +180,9 @@ export default async function PostPage({ params }: Props) {
       {isPoem ? (
         <div className="bg-sage">
           <header className={`${containerStyles.wide} pt-12 md:pt-14`}>{header}</header>
-          <div className={`${containerStyles.wide} flex flex-col gap-10 pt-10 pb-14 lg:flex-row lg:gap-20`}>
+          <div
+            className={`${containerStyles.wide} flex flex-col gap-10 pt-10 pb-14 lg:flex-row lg:gap-20`}
+          >
             <div className="lg:w-[520px]">
               <PoemBody html={post.contentHtml} />
               {tags}
@@ -211,7 +219,9 @@ export default async function PostPage({ params }: Props) {
         </>
       )}
 
-      <div className={`${containerStyles.wide} flex flex-col gap-12 pt-12 lg:max-w-[calc(620px+100px*2)]`}>
+      <div
+        className={`${containerStyles.wide} flex flex-col gap-12 pt-12 lg:max-w-[calc(620px+100px*2)]`}
+      >
         <PostComments slug={post.slug} />
       </div>
 

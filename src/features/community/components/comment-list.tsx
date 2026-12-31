@@ -6,9 +6,7 @@ import { pickClientMessages } from '@/lib/i18n/client-messages'
 
 /** Approved comments and the combined review form. A failure here never takes the article down. */
 export async function CommentList({
-  slug,
   initial,
-  nextCursor,
 }: {
   readonly slug: string
   readonly initial: readonly {
@@ -25,7 +23,9 @@ export async function CommentList({
   return (
     <NextIntlClientProvider messages={messages}>
       <div className="flex flex-col">
-        <h2 className="mb-2.5 font-display text-[38px] leading-tight font-bold">{t('comments.title')}</h2>
+        <h2 className="mb-2.5 font-display text-[38px] leading-tight font-bold">
+          {t('comments.title')}
+        </h2>
         <div className="h-[3px] border-t-2 border-b border-t-ink border-b-rule" />
 
         {initial.length === 0 ? (
@@ -40,7 +40,9 @@ export async function CommentList({
                     · {formatDate(comment.createdAt)}
                   </time>
                 </p>
-                <p className="mt-1.5 text-[19px] leading-[1.9] whitespace-pre-line">{comment.body}</p>
+                <p className="mt-1.5 text-[19px] leading-[1.9] whitespace-pre-line">
+                  {comment.body}
+                </p>
               </li>
             ))}
           </ol>

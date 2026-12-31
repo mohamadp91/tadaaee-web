@@ -98,7 +98,12 @@ export default async function TypePage({ params, searchParams }: Props) {
             label={t('sortLabel')}
             items={[
               { key: 'newest', label: t('sort.newest'), href: base, current: !popular },
-              { key: 'popular', label: t('sort.popular'), href: `${base}?sort=popular`, current: popular },
+              {
+                key: 'popular',
+                label: t('sort.popular'),
+                href: `${base}?sort=popular`,
+                current: popular,
+              },
             ]}
           />
         </div>
